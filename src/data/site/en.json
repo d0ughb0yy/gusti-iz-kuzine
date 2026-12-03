@@ -11,7 +11,7 @@
     "formatsLead": "A private dinner in your home, or a pop-up.",
     "contactLead": "A dinner or a pop-up, a special occasion, or a group larger than six: write to me here.",
     "contactMetaDescription": "A question about a private dinner or a pop-up? Write to me; I reply within 24 hours.",
-    "footerAreaText": "Istria. Private dinners and pop-ups."
+    "footerAreaText": "Based in Istria. Private dinners and pop-up events across the region."
   },
   "nav": {
     "home": "Home",
@@ -74,7 +74,7 @@
       {
         "key": "popup",
         "title": "Pop-up",
-        "text": "A fixed date, one menu and one table in Fažana. The next dinner is {date}.",
+        "text": "A fixed date, one menu and one table in Istria. The next dinner is {date}.",
         "cta": "See the pop-up",
         "meta": "{date}"
       },
@@ -365,13 +365,13 @@
   },
   "cta": {
     "title": "Your dinner starts with one enquiry.",
-    "lead": "Choose a date on Take a Chef and send me a few details. I'll get back to you with a menu proposal.",
-    "button": "Book a private dinner"
+    "lead": "Tell me your date, guest count, and any dietary needs. I'll reply within 24 hours with a menu built from that morning's Pula market.",
+    "button": "Book your dinner"
   },
   "footer": {
     "navLabel": "Pages",
     "bookingLink": "Take a Chef profile",
-    "areaText": "Istria. Private dinners, pop-ups, workshops.",
+    "areaText": "Based in Istria. Private dinners, pop-up events, and cooking workshops across the region.",
     "rights": "All rights reserved."
   },
   "galleryPage": {
@@ -382,7 +382,7 @@
     "countLabel": "photographs",
     "ctaTitle": "Would you like an evening like this?",
     "ctaLead": "Send an enquiry and tell me a few details about your evening.",
-    "ctaButton": "Book a private dinner"
+    "ctaButton": "Book your dinner"
   },
   "privateDiningPage": {
     "metaTitle": "Private dining: Gušti iz Kužine",
@@ -427,9 +427,10 @@
   },
   "popupPage": {
     "metaTitle": "Pop-up dinner: Gušti iz Kužine",
-    "metaDescription": "A pop-up dinner in Istria: one menu, three courses, two bites and two signature cocktails. Saturday, 5 December 2026, Fažana.",
-    "title": "A pop-up dinner in Fažana.",
+    "metaDescription": "A pop-up dinner in Istria: one menu, three courses, two bites and two signature cocktails. Saturday, 5 December 2026, Istria.",
+    "title": "A pop-up dinner in Istria.",
     "lead": "I cook from what I find at the market that morning. Two signature cocktails come with dinner.",
+    "stripCta": "See the menu",
     "status": "open",
     "dates": [
       {
@@ -438,7 +439,7 @@
         "iso": "2026-12-05T19:30:00+01:00"
       }
     ],
-    "place": "Fažana, Istria",
+    "place": "Istria",
     "placeNote": "I send the exact address with your confirmation.",
     "price": "€85",
     "priceUnit": "per person",

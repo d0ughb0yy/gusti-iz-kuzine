@@ -11,7 +11,7 @@
     "formatsLead": "Privatna večera u vašem domu ili pop-up.",
     "contactLead": "Večera ili pop-up, poseban povod ili grupa veća od šest: javite mi se ovdje.",
     "contactMetaDescription": "Pitanje o privatnoj večeri ili pop-upu? Pišite mi; javim se unutar 24 sata.",
-    "footerAreaText": "Istra. Privatne večere i pop-upovi."
+    "footerAreaText": "Baziran u Istri. Privatne večere i pop-upovi diljem regije."
   },
   "nav": {
     "home": "Početna",
@@ -74,7 +74,7 @@
       {
         "key": "popup",
         "title": "Pop-up",
-        "text": "Određeni datum, jedan jelovnik i jedan stol u Fažani. Sljedeća večera je {date}.",
+        "text": "Određeni datum, jedan jelovnik i jedan stol u Istri. Sljedeća večera je {date}.",
         "cta": "Pogledajte pop-up",
         "meta": "{date}"
       },
@@ -365,13 +365,13 @@
   },
   "cta": {
     "title": "Vaša večera počinje jednim upitom.",
-    "lead": "Odaberite datum na Take a Chef i pošaljite mi nekoliko detalja. Javit ću se s prijedlogom jelovnika.",
-    "button": "Rezervirajte privatnu večeru"
+    "lead": "Recite mi željeni datum, broj gostiju i eventualne prehrambene potrebe. Odgovorit ću unutar 24 sata s prijedlogom jelovnika prema onome što tog jutra nudi pulska tržnica.",
+    "button": "Rezervirajte svoju večeru"
   },
   "footer": {
     "navLabel": "Stranice",
     "bookingLink": "Take a Chef profil",
-    "areaText": "Istra. Privatne večere, pop-upovi, radionice.",
+    "areaText": "Baziran u Istri. Privatne večere, pop-upovi i kuharske radionice diljem regije.",
     "rights": "Sva prava pridržana."
   },
   "galleryPage": {
@@ -382,7 +382,7 @@
     "countLabel": "fotografija",
     "ctaTitle": "Želite ovakvu večeru?",
     "ctaLead": "Pošaljite upit i recite mi nekoliko detalja o svojoj večeri.",
-    "ctaButton": "Rezervirajte privatnu večeru"
+    "ctaButton": "Rezervirajte svoju večeru"
   },
   "privateDiningPage": {
     "metaTitle": "Privatna večera: Gušti iz Kužine",
@@ -427,9 +427,10 @@
   },
   "popupPage": {
     "metaTitle": "Pop-up večera: Gušti iz Kužine",
-    "metaDescription": "Pop-up večera u Istri: jedan jelovnik, tri slijeda, dva zalogaja i dva potpisna koktela. Subota, 5. prosinca 2026., Fažana.",
-    "title": "Pop-up večera u Fažani.",
+    "metaDescription": "Pop-up večera u Istri: jedan jelovnik, tri slijeda, dva zalogaja i dva potpisna koktela. Subota, 5. prosinca 2026., Istra.",
+    "title": "Pop-up večera u Istri.",
     "lead": "Kuham od onoga što tog jutra nađem na tržnici. Uz večeru idu dva potpisna koktela.",
+    "stripCta": "Pogledajte jelovnik",
     "status": "open",
     "dates": [
       {
@@ -438,7 +439,7 @@
         "iso": "2026-12-05T19:30:00+01:00"
       }
     ],
-    "place": "Fažana, Istra",
+    "place": "Istra",
     "placeNote": "Točnu adresu šaljem uz potvrdu.",
     "price": "85 €",
     "priceUnit": "po osobi",
