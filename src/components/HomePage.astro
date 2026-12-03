@@ -216,7 +216,7 @@ const formatItems = (workshopsVisible
         href={portraitImage.full}
         data-lightbox={portraitImage.full}
         data-lightbox-alt={portraitImage.alt[lang]}
-        data-lightbox-caption={t.intro.who.name}
+        data-lightbox-caption={t.intro.who.fact}
         aria-label={`${t.lightbox.open}: ${t.intro.who.name}`}
       >
         <img
@@ -244,7 +244,7 @@ const formatItems = (workshopsVisible
         <p class="story__fact">{t.intro.who.fact}</p>
       </div>
 
-      <a class="link-arrow" href={routes.privateDining[lang]}>
+      <a class="link-arrow" href={`${routes.privateDining[lang]}#process-title`}>
         {t.intro.link}
         <Icon name="arrow-right" />
       </a>
