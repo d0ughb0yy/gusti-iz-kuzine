@@ -34,26 +34,21 @@
       "Gušti",
       "iz Kužine"
     ],
-    "lead": "Privatne večere, pop-upovi i kuharske radionice. Jedna ideja, tri načina da sjednete za stol.",
+    "lead": "Jedna ideja, tri načina da sjednete za stol. Privatne večere, pop-upovi i kuharske radionice.",
     "primaryCta": "Rezervirajte privatnu večeru",
     "secondaryCta": "Pogledajte formate",
     "bookingNote": "Večere za do šest gostiju. Rezervacije idu preko Take a Chef platforme.",
     "image": "gallery-terrace",
-    "dayLabel": "Jedan dan, jedan stol",
-    "day": [
-      {
-        "time": "07:00",
-        "label": "Pulska tržnica"
-      },
-      {
-        "time": "12:00",
-        "label": "Priprema u vašoj kuhinji"
-      },
-      {
-        "time": "19:30",
-        "label": "Večera za vašim stolom"
-      }
-    ]
+    "nextTable": {
+      "label": "Sljedeći stol",
+      "statusOpen": "Rezervacije otvorene",
+      "statusSoldOut": "Popunjena",
+      "ctaOpen": "Pogledajte večeru",
+      "ctaSoldOut": "Lista čekanja",
+      "tbaDate": "U pripremi",
+      "tbaNote": "Novi datum objavljujem ovdje.",
+      "ctaTba": "Pogledajte pop-up"
+    }
   },
   "formats": {
     "title": "Jedna kuhinja. Tri formata.",

@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import CtaBand from './CtaBand.astro';
 import { routes, site } from '../config';
 import { getContent, getGallery, getImage, type Lang } from '../lib/content';
+import { getNextDate } from '../lib/dates';
 
 interface Props {
   lang: Lang;
@@ -14,7 +15,25 @@ const t = getContent(lang);
 const heroImage = getImage(t.hero.image);
 const portraitImage = getImage('chef-portrait');
 const allGallery = getGallery(lang);
-const nextPopup = t.popupPage.dates[0];
+// Resolved at build time. After a dinner passes, the stone keeps the old date
+// until the next deploy; the build-time fallback then takes over.
+const nextPopup = getNextDate(t.popupPage.dates);
+const dateLocale = lang === 'hr' ? 'hr-HR' : 'en-GB';
+const popupShortDate = nextPopup
+  ? new Intl.DateTimeFormat(dateLocale, {
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'Europe/Zagreb',
+    }).format(new Date(nextPopup.iso))
+  : null;
+const popupWeekday = nextPopup
+  ? new Intl.DateTimeFormat(dateLocale, {
+      weekday: 'long',
+      timeZone: 'Europe/Zagreb',
+    }).format(new Date(nextPopup.iso))
+  : null;
+const isPopupSoldOut = t.popupPage.status === 'soldOut';
+const nextTable = t.hero.nextTable;
 
 // A renamed or missing teaser key must fail the build, not silently render
 // a broken grid.
@@ -36,10 +55,18 @@ const formatItems = t.formats.items.map((item) => {
   if (!href) throw new Error(`Unknown format key: ${item.key}`);
   // The pop-up stone names its next date, so it reads the same source as the
   // pop-up page instead of carrying a second, drifting copy. The Croatian
-  // label ends with a full stop; the sentence supplies its own.
-  const nextDate = nextPopup.label.replace(/\.$/, '');
-  const fillDate = (value) => value.replace('{date}', nextDate);
-  return { ...item, href, text: fillDate(item.text), meta: fillDate(item.meta) };
+  // label ends with a full stop; the sentence supplies its own. If no future
+  // date is left, the sentence falls back to "in planning" instead of a past
+  // date.
+  const tbaLower = nextTable.tbaDate.charAt(0).toLowerCase() + nextTable.tbaDate.slice(1);
+  const nextDateText = nextPopup ? nextPopup.label.replace(/\.$/, '') : tbaLower;
+  const nextDateMeta = nextPopup ? nextPopup.label.replace(/\.$/, '') : nextTable.tbaDate;
+  return {
+    ...item,
+    href,
+    text: item.text.replace('{date}', nextDateText),
+    meta: item.meta.replace('{date}', nextDateMeta),
+  };
 });
 ---
 
@@ -53,19 +80,62 @@ const formatItems = t.formats.items.map((item) => {
         </h1>
       </div>
 
-      <div class="wall__day">
-        <p class="wall__day-label">{t.hero.dayLabel}</p>
-        <ol class="day-list" role="list">
-          {
-            t.hero.day.map((entry) => (
-              <li class="day-list__item">
-                <span class="day-list__time">{entry.time}</span>
-                <span class="day-list__label">{entry.label}</span>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
+      <a class="wall__day" href={routes.popup[lang]}>
+        {
+          nextPopup ? (
+            <>
+              <span class="wall__day-when">
+                <time class="wall__day-date" datetime={nextPopup.iso}>
+                  {popupShortDate}
+                </time>
+                <span class="wall__day-sub">
+                  <span class="wall__day-label">{nextTable.label}</span>
+                  <span class="wall__day-meta">
+                    {popupWeekday} ·{' '}
+                    <time class="wall__day-time" datetime={nextPopup.time}>
+                      {nextPopup.time}
+                    </time>
+                  </span>
+                </span>
+              </span>
+              <span class="wall__day-where">
+                <span class="wall__day-place">{t.popupPage.place}</span>
+                <span class="wall__day-price">
+                  <span class="wall__day-price-amount">{t.popupPage.price}</span>
+                  <span class="wall__day-price-unit">{t.popupPage.priceUnit}</span>
+                </span>
+              </span>
+              <span class="wall__day-foot">
+                <span class="wall__day-status">
+                  {isPopupSoldOut ? nextTable.statusSoldOut : nextTable.statusOpen}
+                </span>
+                <span class="wall__day-cta">
+                  <span class="wall__day-cta-text">
+                    {isPopupSoldOut ? nextTable.ctaSoldOut : nextTable.ctaOpen}
+                  </span>
+                  <Icon name="arrow-right" />
+                </span>
+              </span>
+            </>
+          ) : (
+            <>
+              <span class="wall__day-when">
+                <span class="wall__day-date">{nextTable.tbaDate}</span>
+                <span class="wall__day-sub">
+                  <span class="wall__day-label">{nextTable.label}</span>
+                  <span class="wall__day-meta">{nextTable.tbaNote}</span>
+                </span>
+              </span>
+              <span class="wall__day-foot">
+                <span class="wall__day-cta">
+                  <span class="wall__day-cta-text">{nextTable.ctaTba}</span>
+                  <Icon name="arrow-right" />
+                </span>
+              </span>
+            </>
+          )
+        }
+      </a>
 
       <figure class="wall__media">
         <img
@@ -184,26 +254,32 @@ const formatItems = t.formats.items.map((item) => {
       <p>{t.popupPage.lead}</p>
     </div>
 
-    <dl class="popup-strip__facts">
-      <div class="popup-strip__fact">
-        <dt>{t.popupPage.metaLabels.date}</dt>
-        <dd>
-          <time datetime={nextPopup.iso}>{nextPopup.label}</time>
-          <span>{nextPopup.time}</span>
-        </dd>
-      </div>
-      <div class="popup-strip__fact">
-        <dt>{t.popupPage.metaLabels.place}</dt>
-        <dd>{t.popupPage.place}</dd>
-      </div>
-      <div class="popup-strip__fact">
-        <dt>{t.popupPage.metaLabels.price}</dt>
-        <dd>
-          {t.popupPage.price}
-          <span>{t.popupPage.priceUnit}</span>
-        </dd>
-      </div>
-    </dl>
+    {
+      nextPopup ? (
+        <dl class="popup-strip__facts">
+          <div class="popup-strip__fact">
+            <dt>{t.popupPage.metaLabels.date}</dt>
+            <dd>
+              <time datetime={nextPopup.iso}>{nextPopup.label}</time>
+              <span>{nextPopup.time}</span>
+            </dd>
+          </div>
+          <div class="popup-strip__fact">
+            <dt>{t.popupPage.metaLabels.place}</dt>
+            <dd>{t.popupPage.place}</dd>
+          </div>
+          <div class="popup-strip__fact">
+            <dt>{t.popupPage.metaLabels.price}</dt>
+            <dd>
+              {t.popupPage.price}
+              <span>{t.popupPage.priceUnit}</span>
+            </dd>
+          </div>
+        </dl>
+      ) : (
+        <p class="popup-strip__tba">{nextTable.tbaNote}</p>
+      )
+    }
 
     <a class="btn btn--light" href={routes.popup[lang]}>
       {t.formats.items[1].cta}

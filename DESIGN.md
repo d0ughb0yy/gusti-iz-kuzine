@@ -32,6 +32,28 @@ typography:
     fontWeight: 400
     fontSize: "clamp(1.5rem, 2.4vw, 2.125rem)"
     lineHeight: 1.15
+  date:
+    fontFamily: "Young Serif, Georgia, Times New Roman, serif"
+    fontWeight: 400
+    fontSize: "clamp(2.25rem, 3.2vw, 2.75rem)"
+    lineHeight: 1.0
+    letterSpacing: "-0.02em"
+  place:
+    fontFamily: "Young Serif, Georgia, Times New Roman, serif"
+    fontWeight: 400
+    fontSize: "1rem"
+    lineHeight: 1.35
+  price:
+    fontFamily: "Young Serif, Georgia, Times New Roman, serif"
+    fontWeight: 400
+    fontSize: "1.25rem"
+    lineHeight: 1.1
+  time:
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontWeight: 600
+    fontSize: "0.8125rem"
+    lineHeight: 1.2
+    letterSpacing: "0.04em"
   lead:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontWeight: 400
@@ -82,8 +104,9 @@ joints. Rectangular photographic openings sit in the wall rather than on it.
 
 The world refuses two templates: the ivory tasting-menu page this site used to
 be, and the equal-card services grid that every multi-service business reaches
-for. Three formats are not three cards. They are three stones in one wall, and
-the sun rests on the one that is the main business: private dining.
+for. Three formats are not three cards. They are three stones in one wall. In
+the format stones, the sun rests on the one that is the main business: private
+dining. In the hero, it marks the next dated table.
 
 **Key characteristics:**
 
@@ -91,8 +114,8 @@ the sun rests on the one that is the main business: private dining.
   surface, one olive-black field.
 - Young Serif for display and headings; Archivo for body, labels, buttons and UI.
 - 1px mortar joints, square corners, hard edges, no shadows.
-- The home first screen is a wall: name, day stone, photographic opening, lead
-  and booking, then three format stones.
+- The home first screen is a wall: name, next-table stone, photographic opening,
+  lead and booking, then three format stones.
 - The funnel is load-bearing: bilingual keys, Take a Chef, Web3Forms, the menu
   tabs, the gallery lightbox, the FAQ, the contact form, and no-JS behaviour.
 
@@ -106,8 +129,8 @@ Use the token, never the literal hex.
 - **Ground** (`#e6dfd2`): limestone. The page.
 - **Paper** (`#f4efe3`): bleached paper. Menu sheet, format stones, raised
   panels and the quiet side of the wall.
-- **Sun** (`#e5b33e`): the one coloured surface. The day stone, the leading
-  format stone, step numbers, status tags.
+- **Sun** (`#e5b33e`): the one coloured surface. The next-table stone, the
+  leading format stone, step numbers, status tags.
 - **Field** (`#262820`): olive-black. Closing CTA, pop-up strip, footer,
   consent. Not used for the statement: a dark band there pulled the middle of
   the private dining page away from the wall.
@@ -128,8 +151,8 @@ Use the token, never the literal hex.
 ### Named rules
 
 **The One-Sun Rule.** Sun-yellow is a surface, never body text. It appears on
-the day stone, the leading format stone, step numbers and status tags. If it
-starts appearing as a second accent line, remove it.
+the next-table stone, the leading format stone, step numbers and status tags.
+If it starts appearing as a second accent line, remove it.
 
 **The Mortar Rule.** Structural separators are 1px and read as joints between
 stones. The only 2px line is the active menu tab, because it must carry state.
@@ -159,6 +182,12 @@ sans.
   every interior page hero.
 - **Title** (Young Serif 400, `clamp(1.5rem, 2.4vw, 2.125rem)`, line-height 1.15):
   `h3`, steps, menu panels, format stones, FAQ questions.
+- **Date** (Young Serif 400, `clamp(2.25rem, 3.2vw, 2.75rem)`, line-height 1.0):
+  the next-table date in the hero stone.
+- **Place** (Young Serif 400, `1rem`, line-height 1.35) and **Price**
+  (Young Serif 400, `1.25rem`, line-height 1.1): the next-table menu facts.
+- **Time** (Archivo 600, `0.8125rem`, line-height 1.2, `0.04em`, tabular
+  numerals): the next-table time in the hero caption.
 - **Lead** (Archivo 400, `clamp(1.125rem, 1.4vw, 1.375rem)`, line-height 1.5):
   section intros.
 - **Wall lead** (Young Serif 400, `clamp(1.375rem, 2.1vw, 1.875rem)`,
@@ -174,7 +203,9 @@ sans.
 (`hero.projectLabel`: currently "Gastro projekt" in Croatian and "A gastro
 project — Istria" in English). That is the only one on the site: interior page
 heroes and the formats block dropped theirs because they only restated the
-heading. It is a label, not decoration, and it never repeats the heading.
+heading. It is a label, not decoration, and it never repeats the heading. The
+next-table stone's "Sljedeći stol" label sits below the date, not above it; it
+is a caption, not an eyebrow.
 
 ## Layout
 
@@ -182,9 +213,9 @@ heading. It is a label, not decoration, and it never repeats the heading.
   `clamp(1.25rem, 4vw, 4rem)`.
 - **Section rhythm:** `--section-y` is `clamp(4.5rem, 8vw, 8rem)`.
 - **Header:** 76px desktop, solid limestone always. No transparent overlay.
-- **Wall grid:** 12 columns, 1px gap over `--line`. Name spans 8, the sun day
-  stone 4; the photographic opening spans 7, the lead stone 5. The two rows are
-  deliberately unequal. Below 960px every course is full width.
+- **Wall grid:** 12 columns, 1px gap over `--line`. Name spans 8, the sun
+  next-table stone 4; the photographic opening spans 7, the lead stone 5. The
+  two rows are deliberately unequal. Below 960px every course is full width.
 - **Section joints:** interior sections carry a 1px top border; page heroes a
   1px bottom border. The pop-up strip is bounded by joints on both sides.
 - **Home sequence:** wall hero → three format stones → story → dated pop-up
@@ -241,13 +272,19 @@ The only curve is the circular icon inside the lightbox buttons.
   label, 48px minimum height, inline arrow. Hover fills ink and flips to ground.
 - `.btn--light` is the on-field variant.
 - `.link-arrow` is underlined text with an inline arrow, 44px minimum height.
-- Only one filled surface exists: the sun stone, and it is not a button.
+- Only one filled surface exists: the sun stone. It is a link, not a button.
 
 ### Wall hero
 
-- A 12-column grid with 1px joints: name (8) and sun day stone (4), then the
-  photographic opening (7) and the lead stone (5).
-- The day stone prints 07:00 market, 12:00 prep, 19:30 table.
+- A 12-column grid with 1px joints: name (8) and sun next-table stone (4), then
+  the photographic opening (7) and the lead stone (5).
+- The next-table stone is the hero's live door. It leads with the next pop-up
+  date in serif, then one uppercase caption line with the "Sljedeći stol" /
+  "Next table" label and the weekday and time, then place and price as a small
+  serif menu entry; the price unit stays Archivo micro. A 1px rule separates
+  the facts from the booking state and the link to the pop-up page. When the dinner is full it offers the waiting
+  list; when no future date exists it says the next date is in planning. The
+  date is resolved at build time, so redeploy after each dinner.
 - The lead stone carries the lead, one booking button, one programme link and
   the booking note.
 - The hero image is the rectangular opening in the wall and is decorative
@@ -430,7 +467,8 @@ Real photography is still coming. The gallery states that its images are placeho
 
 - Do use Young Serif for display and headings; Archivo for body, labels, buttons,
   navigation and forms.
-- Do keep one sun surface and let it rest on private dining.
+- Do keep one sun surface per composition: the next-table stone in the hero,
+  private dining in the format stones.
 - Do use 1px joints and square corners; let tone and type carry the change.
 - Do keep the booking funnel, bilingual keys, menu tabs, lightbox, FAQ, one
   contact form and no-JS fallback intact.

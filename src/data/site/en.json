@@ -34,26 +34,21 @@
       "Gušti",
       "iz Kužine"
     ],
-    "lead": "Private dinners, pop-ups and workshops. One idea, three ways to sit at the table.",
+    "lead": "One idea, three ways to sit at the table. Private dinners, pop-ups and workshops.",
     "primaryCta": "Book a private dinner",
     "secondaryCta": "See the formats",
     "bookingNote": "Dinners for up to six. Bookings go through Take a Chef.",
     "image": "gallery-terrace",
-    "dayLabel": "One day, one table",
-    "day": [
-      {
-        "time": "07:00",
-        "label": "Pula market"
-      },
-      {
-        "time": "12:00",
-        "label": "Prep in your kitchen"
-      },
-      {
-        "time": "19:30",
-        "label": "Dinner at your table"
-      }
-    ]
+    "nextTable": {
+      "label": "Next table",
+      "statusOpen": "Booking open",
+      "statusSoldOut": "Full",
+      "ctaOpen": "See the dinner",
+      "ctaSoldOut": "Join the waiting list",
+      "tbaDate": "In planning",
+      "tbaNote": "I'll announce the next date here.",
+      "ctaTba": "See the pop-up"
+    }
   },
   "formats": {
     "title": "One kitchen. Three formats.",
