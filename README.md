@@ -52,7 +52,7 @@ The pop-up page is a single invitation for the current dated dinner: the date, p
 
 The workshops page says plainly that dates and prices are not set. It carries three process steps and an interest prompt, and nothing that implies a scheduled programme.
 
-The contact page carries the site's only form. A required topic group labels each enquiry — private dinner, pop-up, workshop or something else — and the message arrives by email through Web3Forms.
+The contact page carries the site's only form, set as a split stage: a field of Istrian photographs on the left, the enquiry on the right. A required topic group labels each enquiry — private dinner, pop-up dinner, a larger group or special occasion, workshop (hidden while unplanned), or something else — and the message arrives by email through Web3Forms. Choosing a topic shows a short line of guidance for that kind of enquiry.
 
 ## Project notes
 

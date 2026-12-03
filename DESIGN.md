@@ -144,9 +144,10 @@ Use the token, never the literal hex.
 
 ### Line
 
-- **Line** (`#bdb09a`): 1px mortar joints and table rules. Decorative only.
-- **Line Strong** (`#201c16`): the only edge of a form field, and the invalid
-  underline. Never use it as decoration.
+- **Line** (`#bdb09a`): 1px mortar joints, table rules and the resting edge of a
+  form field. Decorative only.
+- **Line Strong** (`#201c16`): the topic-stone dot, and the edge of a focused or
+  invalid form field. Never use it as decoration.
 
 ### Named rules
 
@@ -355,11 +356,18 @@ The only curve is the circular icon inside the lightbox buttons.
 
 ### Contact
 
-- Text left, underline fields right. Labels in micro uppercase, fields 48px tall
-  with a `--line-strong` bottom edge. Focus uses the ink ring; invalid fields use
-  a 2px ink underline.
+- The contact page is a split stage: a fixed field of Istria on the left, the
+  enquiry on the right. Four pictures of the project's world crossfade slowly in
+  the left column; it holds still while the form scrolls. One column at ≤960px,
+  where the picture becomes a wide band above the form.
+- Fields sit on a raised paper surface with a `--line` edge at 16px text. Focus
+  strengthens the edge to ink; invalid fields take the ink-deep edge.
+- Topics are stones. Each is a filled block led by a dark dot; the chosen one
+  carries the single sun. Choosing a stone writes a short line of guidance
+  beneath the group. Labels are sentence case at 15px, never micro uppercase.
 - `ContactPanel` takes `lang` and `page`; `page` turns the heading into the page
-  h1, and all copy comes from `t.contact`.
+  h1, and all copy comes from `t.contact` — topics and their per-topic notes
+  included.
 
 ### Footer
 
@@ -396,10 +404,12 @@ The only curve is the circular icon inside the lightbox buttons.
 
 ### Contact page
 
-- Page title, lead and reply note on the left, the form on the right; one column
-  at ≤960px.
-- The form opens with a required topic group (private dinner, pop-up, workshop,
-  something else) so the enquiry arrives labelled.
+- Title, lead and reply note above a split stage: pictures of Istria left, the
+  form right; one column at ≤960px.
+- The form opens with a required topic group — private dinner, pop-up dinner,
+  larger group or special occasion, workshops (hidden while unplanned),
+  something else — so the enquiry arrives labelled. Choosing a stone reveals a
+  line of guidance for that kind of enquiry.
 - It is the only form on the site. Private dining and workshops close with a
   prompt that links here.
 

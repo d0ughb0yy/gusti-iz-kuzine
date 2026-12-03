@@ -1,6 +1,6 @@
 ---
 import { routes, site } from '../config';
-import { getContent, type Lang } from '../lib/content';
+import { getContent, getImage, type Lang } from '../lib/content';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -10,7 +10,15 @@ interface Props {
 
 const { lang, page = false } = Astro.props;
 const t = getContent(lang);
-const Heading = page ? 'h1' : 'h2';
+
+// Four pictures of the project's own world: the Pula market the chef shops at
+// each morning, the vineyards and the hill town of Motovun, and a set table.
+const sceneKeys = ['istria-market', 'istria-vineyard', 'istria-motovun', 'gallery-terrace'];
+const scenes = sceneKeys.map((key) => getImage(key));
+
+// A short line per topic, shown when that stone is chosen (progressive
+// enhancement; the form works without it).
+const topicNotes = t.contact.topics.notes as Record<string, string>;
 ---
 
 <section
@@ -18,150 +26,246 @@ const Heading = page ? 'h1' : 'h2';
   id="kontakt"
   aria-labelledby="contact-title"
 >
-  <div class="wrap contact__grid">
-    <div class="contact__text">
-      <Heading id="contact-title">{t.contact.title}</Heading>
-      <p class="contact__lead">{t.contact.lead}</p>
-      <p class="contact__note">{t.contact.note}</p>
+  <div class="wrap contact__stage">
+    <div class="contact__media" data-contact-scenes>
+      {
+        scenes.map((image, index) => (
+          <img
+            class:list={['contact__photo', index === 0 && 'is-active']}
+            src={image.src}
+            srcset={image.srcset}
+            sizes="(max-width: 960px) 100vw, 40vw"
+            width={image.width}
+            height={image.height}
+            alt={image.alt}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        ))
+      }
     </div>
 
-    <div class="contact__panel">
-      <form
-        class="contact-form"
-        aria-label={t.contact.formLabel}
-        action="https://api.web3forms.com/submit"
-        method="POST"
-        data-contact-form
-        data-sending={t.contact.sending}
-        data-success={t.contact.success}
-        data-error={t.contact.error}
-      >
-        <input type="hidden" name="access_key" value={site.web3formsKey} />
-        <input type="hidden" name="subject" value={t.contact.subject} />
-        <input type="hidden" name="from_name" value={site.name} />
-        <input type="hidden" name="redirect" value={new URL(routes.thanks[lang], site.url).href} />
-        <input
-          class="contact-form__botcheck"
-          type="checkbox"
-          name="botcheck"
-          tabindex="-1"
-          autocomplete="off"
-        />
-        <p class="contact-form__required">{t.contact.requiredNote}</p>
-        <div class="contact-form__row">
-          <div class="contact-form__field">
-            <label class="contact-form__label" for="contact-name">{t.contact.fields.name}</label>
+    <div class="contact__content">
+      <h1 id="contact-title" data-reveal style="--i:0">{t.contact.title}</h1>
+      <p class="contact__lead" data-reveal style="--i:1">{t.contact.lead}</p>
+      <p class="contact__note" data-reveal style="--i:2">{t.contact.note}</p>
+
+      <div class="contact__panel">
+        <form
+          class="contact-form"
+          aria-label={t.contact.formLabel}
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          data-contact-form
+          data-sending={t.contact.sending}
+          data-success={t.contact.success}
+          data-error={t.contact.error}
+        >
+          <input type="hidden" name="access_key" value={site.web3formsKey} />
+          <input type="hidden" name="subject" value={t.contact.subject} />
+          <input type="hidden" name="from_name" value={site.name} />
+          <input type="hidden" name="redirect" value={new URL(routes.thanks[lang], site.url).href} />
+          <input
+            class="contact-form__botcheck"
+            type="checkbox"
+            name="botcheck"
+            tabindex="-1"
+            autocomplete="off"
+          />
+          <p class="contact-form__required" data-reveal style="--i:3">{t.contact.requiredNote}</p>
+
+          <div class="contact-form__row">
+            <div class="contact-form__field" data-reveal style="--i:4">
+              <label class="contact-form__label" for="contact-name">{t.contact.fields.name}</label>
+              <input
+                id="contact-name"
+                class="contact-form__input"
+                name="name"
+                type="text"
+                autocomplete="given-name"
+                autocapitalize="sentences"
+                aria-describedby="contact-name-hint"
+                required
+              />
+              <p class="contact-form__hint" id="contact-name-hint">{t.contact.hints.name}</p>
+            </div>
+
+            <div class="contact-form__field" data-reveal style="--i:5">
+              <label class="contact-form__label" for="contact-surname">
+                {t.contact.fields.surname}
+              </label>
+              <input
+                id="contact-surname"
+                class="contact-form__input"
+                name="surname"
+                type="text"
+                autocomplete="family-name"
+                autocapitalize="sentences"
+              />
+            </div>
+          </div>
+
+          <fieldset class="contact-form__field contact-form__topics" data-reveal style="--i:6">
+            <legend class="contact-form__label">{t.contact.topics.label}</legend>
+            <div class="contact-form__topic-list">
+              {
+                t.contact.topics.options.map((option) => (
+                  <label class="contact-form__topic">
+                    <input
+                      type="radio"
+                      name="topic"
+                      value={option}
+                      data-topic-note={topicNotes[option] ?? ''}
+                      required
+                    />
+                    <span>{option}</span>
+                  </label>
+                ))
+              }
+            </div>
+            <p class="contact-form__topic-note" data-topic-note-output hidden></p>
+          </fieldset>
+
+          <div class="contact-form__field" data-reveal style="--i:7">
+            <label class="contact-form__label" for="contact-email">{t.contact.fields.email}</label>
             <input
-              id="contact-name"
+              id="contact-email"
               class="contact-form__input"
-              name="name"
-              type="text"
-              autocomplete="given-name"
-              autocapitalize="sentences"
-              aria-describedby="contact-name-hint"
+              name="email"
+              type="email"
+              autocomplete="email"
+              autocapitalize="off"
+              aria-describedby="contact-email-hint"
               required
             />
-            <p class="contact-form__hint" id="contact-name-hint">{t.contact.hints.name}</p>
+            <p class="contact-form__hint" id="contact-email-hint">{t.contact.hints.email}</p>
           </div>
 
-          <div class="contact-form__field">
-            <label class="contact-form__label" for="contact-surname">
-              {t.contact.fields.surname}
+          <div class="contact-form__field" data-reveal style="--i:8">
+            <label class="contact-form__label" for="contact-message">
+              {t.contact.fields.message}
             </label>
-            <input
-              id="contact-surname"
-              class="contact-form__input"
-              name="surname"
-              type="text"
-              autocomplete="family-name"
+            <textarea
+              id="contact-message"
+              class="contact-form__input contact-form__input--message"
+              name="message"
+              rows="5"
+              maxlength="2000"
               autocapitalize="sentences"
-            />
+              aria-describedby="contact-message-hint"
+              required></textarea>
+            <p class="contact-form__hint" id="contact-message-hint">{t.contact.hints.message}</p>
           </div>
-        </div>
 
-        <fieldset class="contact-form__field contact-form__topics">
-          <legend class="contact-form__label">{t.contact.topics.label}</legend>
-          <div class="contact-form__topic-list">
-            {
-              t.contact.topics.options.map((option) => (
-                <label class="contact-form__topic">
-                  <input type="radio" name="topic" value={option} required />
-                  <span>{option}</span>
-                </label>
-              ))
-            }
-          </div>
-        </fieldset>
+          <button class="btn contact-form__submit" type="submit" data-reveal style="--i:9">
+            {t.contact.fields.submit}
+            <Icon name="arrow-right" />
+          </button>
 
-        <div class="contact-form__field">
-          <label class="contact-form__label" for="contact-email">{t.contact.fields.email}</label>
-          <input
-            id="contact-email"
-            class="contact-form__input"
-            name="email"
-            type="email"
-            autocomplete="email"
-            autocapitalize="off"
-            aria-describedby="contact-email-hint"
-            required
-          />
-          <p class="contact-form__hint" id="contact-email-hint">{t.contact.hints.email}</p>
-        </div>
+          <p
+            class="contact-form__status"
+            role="status"
+            aria-atomic="true"
+            data-form-status
+            data-state="idle"
+            hidden
+          ></p>
+        </form>
 
-        <div class="contact-form__field">
-          <label class="contact-form__label" for="contact-message">
-            {t.contact.fields.message}
-          </label>
-          <textarea
-            id="contact-message"
-            class="contact-form__input contact-form__input--message"
-            name="message"
-            rows="5"
-            maxlength="2000"
-            autocapitalize="sentences"
-            aria-describedby="contact-message-hint"
-            required></textarea>
-          <p class="contact-form__hint" id="contact-message-hint">{t.contact.hints.message}</p>
-        </div>
+        <p class="contact-form__fallback" data-reveal style="--i:10">
+          {t.contact.fallback.before}
+          {' '}
+          <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          {' '}
+          {t.contact.fallback.after}
+          {' '}
+          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">
+            {t.contact.fallback.booking}
+            <span class="sr-only">{t.newWindow}</span>
+          </a>
+        </p>
 
-        <button class="btn contact-form__submit" type="submit">
-          {t.contact.fields.submit}
-          <Icon name="arrow-right" />
-        </button>
-
-        <p
-          class="contact-form__status"
-          role="status"
-          aria-atomic="true"
-          data-form-status
-          data-state="idle"
-          hidden
-        ></p>
-      </form>
-
-      <p class="contact-form__fallback">
-        {t.contact.fallback.before}
-        {' '}
-        <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-        {' '}
-        {t.contact.fallback.after}
-        {' '}
-        <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">
-          {t.contact.fallback.booking}
-          <span class="sr-only">{t.newWindow}</span>
-        </a>
-      </p>
-
-      <p class="contact-form__privacy">
-        {t.contact.privacy}{' '}
-        <a href={routes.privacy[lang]}>{t.contact.privacyLink}</a>
-      </p>
+        <p class="contact-form__privacy" data-reveal style="--i:11">
+          {t.contact.privacy}{' '}
+          <a href={routes.privacy[lang]}>{t.contact.privacyLink}</a>
+        </p>
+      </div>
     </div>
   </div>
 </section>
 
 <script is:inline>
   (() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // The parts of the section rise in once, staggered as one sequence on
+    // load — the same arrival everywhere, not tied to scroll position. Only
+    // armed when script runs, so the content is never hidden without
+    // JavaScript.
+    const section = document.querySelector('.contact');
+    const reveals = section ? Array.from(section.querySelectorAll('[data-reveal]')) : [];
+    if (section && reveals.length && !reduceMotion) {
+      section.classList.add('reveal-on');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          reveals.forEach((el) => el.classList.add('is-in'));
+        });
+      });
+    }
+
+    // The photograph settles through the project's own world; the chosen
+    // enquiry stone carries the sun. Lines shift like light in a room.
+    const media = document.querySelector('[data-contact-scenes]');
+    if (media && !reduceMotion) {
+      const photos = Array.from(media.querySelectorAll('.contact__photo'));
+      if (photos.length > 1) {
+        let active = 0;
+        let timer = null;
+
+        const advance = () => {
+          photos[active].classList.remove('is-active');
+          active = (active + 1) % photos.length;
+          photos[active].classList.add('is-active');
+        };
+
+        const start = () => {
+          if (timer) return;
+          timer = setInterval(() => {
+            if (!document.hidden) advance();
+          }, 6000);
+        };
+
+        const stop = () => {
+          if (timer) clearInterval(timer);
+          timer = null;
+        };
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stop();
+          else start();
+        });
+        start();
+      }
+    }
+
+    // One live thing: choosing a topic writes the matching line beneath the
+    // stones. Nothing here is needed for the form to submit.
+    const output = document.querySelector('[data-topic-note-output]');
+    if (output) {
+      document.querySelectorAll('[data-topic-note]').forEach((input) => {
+        input.addEventListener('change', () => {
+          const note = input.getAttribute('data-topic-note') || '';
+          if (!note) {
+            output.hidden = true;
+            output.textContent = '';
+            return;
+          }
+          output.textContent = note;
+          output.hidden = false;
+        });
+      });
+    }
+
     const form = document.querySelector('[data-contact-form]');
     if (!form) return;
 
@@ -209,6 +313,10 @@ const Heading = page ? 'h1' : 'h2';
         }
 
         form.reset();
+        if (output) {
+          output.hidden = true;
+          output.textContent = '';
+        }
         setStatus('success', success);
 
         try {

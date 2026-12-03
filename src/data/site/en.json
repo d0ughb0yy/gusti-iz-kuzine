@@ -357,10 +357,18 @@
       "label": "What is your enquiry about?",
       "options": [
         "Private dinner",
-        "Pop-up",
+        "Pop-up dinner",
+        "Larger group or special occasion",
         "Workshops",
         "Something else"
-      ]
+      ],
+      "notes": {
+        "Private dinner": "Tell me the date, the place and the guest count. Dinners are for up to six guests.",
+        "Pop-up dinner": "Pop-ups have one date and one menu. The next date is on the Pop-up page.",
+        "Larger group or special occasion": "For more than six guests, write to me and I'll tell you what is possible.",
+        "Workshops": "Workshops are being planned. Write if you'd like to hear when the dates are set.",
+        "Something else": "Tell me briefly what it is about."
+      }
     }
   },
   "cta": {

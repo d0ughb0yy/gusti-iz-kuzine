@@ -357,10 +357,18 @@
       "label": "O čemu je upit?",
       "options": [
         "Privatna večera",
-        "Pop-up",
+        "Pop-up večera",
+        "Veća grupa ili poseban povod",
         "Radionice",
         "Nešto drugo"
-      ]
+      ],
+      "notes": {
+        "Privatna večera": "Navedite datum, mjesto i broj gostiju. Večere su za do šest gostiju.",
+        "Pop-up večera": "Pop-upovi imaju jedan datum i jedan jelovnik. Sljedeći termin je na stranici Pop-up.",
+        "Veća grupa ili poseban povod": "Za više od šest gostiju javite mi se i reći ću vam što je moguće.",
+        "Radionice": "Radionice su u planu. Pišite ako želite da vas obavijestim kad datumi budu gotovi.",
+        "Nešto drugo": "Ukratko mi opišite o čemu se radi."
+      }
     }
   },
   "cta": {
