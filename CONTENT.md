@@ -36,7 +36,7 @@ The pop-up page is the one exception to Take a Chef: its reservation buttons go 
 
 The Take a Chef profile is a request form, not a live calendar: it has no dates. CTAs therefore say “Rezervirajte večeru” / “Book a dinner”, not “Check availability”. Keep that wording unless a real availability calendar is added.
 
-Workshops are an interest page, not a shop: the page asks people to write in and promises only that they will hear when dates are set. Do not add dates, prices, formats or capacity until they are real.
+Workshops are an interest page, not a shop: the page asks people to write in and promises only that they will hear when dates are set. Do not add dates, prices, formats or capacity until they are real. While `workshopsVisible` is false, the page is still built but unlinked and noindexed; see `docs/development.md` → "Hiding the workshops".
 
 ## 3. Copy
 
@@ -141,9 +141,9 @@ The message is delivered through Web3Forms by email; the site itself stores noth
 - [ ] No "Dalmacija", "Dalmatia", "Split", or stock-photo credit remains.
 - [ ] Every booking CTA opens the real Take a Chef profile in a new tab, and each one announces that with an outbound arrow and a screen-reader suffix.
 - [ ] Language switch keeps you on the equivalent page (home ↔ home, private dining ↔ private dining, pop-up ↔ pop-up, workshops ↔ workshops, contact ↔ contact, gallery ↔ gallery, privacy ↔ privacy, thank-you ↔ thank-you).
-- [ ] Home: the wall shows the name, the sun day stone, the opening photograph, the lead and one booking action; the three format stones link to private dining, the pop-up and workshops.
+- [ ] Home: the wall shows the name, the sun day stone, the opening photograph, the lead and one booking action; the three format stones (two while workshops are hidden) link to private dining, the pop-up and workshops.
 - [ ] Private dining: the funnel is complete on its own page — hero, menu tabs, included, process, action band, statement, FAQ, contact prompt, closing CTA.
-- [ ] Workshops: the page says “in planning”, shows no date, price, format or capacity, and the interest block points to the contact page.
+- [ ] Workshops: the page says “in planning”, shows no date, price, format or capacity, and the interest block points to the contact page. While `workshopsVisible` is false it is absent from the home stones, header, footer, contact topics and sitemap, and carries `noindex`.
 - [ ] Contact: `/kontakt/` and `/en/contact/` carry the only form; the topic group is required; a submission arrives with the topic, name, email and message.
 - [ ] The header Contact link goes to the contact page and is marked current there; the footer carries the same link.
 - [ ] Pop-up: the reservation label matches the link (WhatsApp when a number is set, otherwise “Reserve by email”); the email fallback works; `soldOut` shows the waiting-list title, lead, buttons and notes.

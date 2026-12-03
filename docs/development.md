@@ -61,7 +61,7 @@ A `<noscript>` rule reveals every panel when JavaScript is unavailable.
 
 ### Editing the home wall and format stones
 
-`src/components/HomePage.astro` renders the home wall from `hero` (project label, name, lead, booking note, day entries) and `formats` (`title`, `lead`, and three `items` with `key`, `title`, `text`, `cta`, `meta`). The three keys are `private`, `popup` and `workshops`; they map to `routes.privateDining`, `routes.popup` and `routes.workshops` in `src/config.ts`. Keep all three.
+`src/components/HomePage.astro` renders the home wall from `hero` (project label, name, lead, booking note, day entries) and `formats` (`title`, `lead`, and three `items` with `key`, `title`, `text`, `cta`, `meta`). The three keys are `private`, `popup` and `workshops`; they map to `routes.privateDining`, `routes.popup` and `routes.workshops` in `src/config.ts`. Keep all three in the JSON; `workshopsVisible` in `src/config.ts` decides whether the workshops stone is rendered (see below).
 
 The pop-up stone's `text` may contain a `{date}` token; the page fills it from `popupPage.dates[0].label` so the stone and the pop-up page cannot disagree. Do not hardcode a date there.
 
@@ -73,11 +73,24 @@ The home wall deliberately has no contact form. The only form on the site is the
 
 `workshopsPage` carries only planning copy: `title`, `lead`, `statusLabel`, `statusNote`, `image`, three `steps`, and the interest prompt (`interestTitle`, `interestLead`, `interestNote`, `interestCta`). The page (`src/components/WorkshopsPage.astro`) must never print a date, price, format or capacity until those are confirmed. It carries no form; the interest block links to `/kontakt/`. When dates are real, add them to both JSON files and update this guide and `CONTENT.md`.
 
+### Hiding the workshops
+
+While the workshop programme is unplanned, the whole workshop surface is hidden from the public site. `workshopsVisible` in `src/config.ts` is the single switch: `false` (current) hides it, `true` publishes it.
+
+When `false`:
+
+- the workshops format stone is left out (`HomePage.astro`) and the wall renders two stones via `.format-stones--two` in `wall.css`;
+- the header and footer drop the workshops link;
+- `getContent()` in `src/lib/content.ts` swaps the affected copy for the `workshopsHidden` block in both site JSON files and drops the workshops contact topic;
+- `/radionice/` and `/en/workshops/` are still built but carry `noindex` and stay out of the sitemap, so you can preview them by direct URL while the public site ignores them.
+
+The workshop pages keep their own copy: `workshopsPage` is untouched. Flip the flag to `true` and rebuild to publish every surface at once.
+
 ### Editing the contact page
 
 `/kontakt/` and `/en/contact/` render `src/components/ContactPanel.astro` with `page`, which turns its heading into the page h1. The form is the only one on the site: it posts to Web3Forms with the key from `src/config.ts`, keeps `id="kontakt"` (so `/kontakt/#kontakt` lands on it), and offers the email and Take a Chef fallbacks.
 
-Opening the form is a required topic group, `contact.topics.label` plus `contact.topics.options` (four labels). The chosen label is submitted as `topic` and arrives in the email, which is how the chef knows whether an enquiry is about a dinner, a pop-up or a workshop. Keep exactly four options and keep them identical in shape across both languages; the labels double as the submitted values.
+Opening the form is a required topic group, `contact.topics.label` plus `contact.topics.options` (four labels, three while workshops are hidden). The chosen label is submitted as `topic` and arrives in the email, which is how the chef knows whether an enquiry is about a dinner, a pop-up or a workshop. Keep exactly four options and keep them identical in shape across both languages; the labels double as the submitted values. `getContent()` removes the workshops option automatically while `workshopsVisible` is `false`.
 
 The page copy lives in `contact.title`, `contact.lead`, `contact.note` and `contact.privacy`; `contactPage.metaTitle` and `contactPage.metaDescription` carry the metadata. Do not add a second form to private dining or workshops: both close with a `contact-prompt` block that links to `/kontakt/#kontakt`.
 

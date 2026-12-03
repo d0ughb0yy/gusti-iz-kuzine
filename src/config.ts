@@ -1,4 +1,15 @@
 /**
+ * Workshops are hidden from public view until the programme is planned:
+ * no header, footer or home mention, no contact topic, noindex, and out of
+ * the sitemap. The pages stay built, so /radionice/ still works by direct
+ * URL. Flip to `true` to publish every workshop surface at once.
+ *
+ * The copy shown while hidden lives in `workshopsHidden` in both site JSON
+ * files; see docs/development.md → "Hiding the workshops".
+ */
+export const workshopsVisible = false;
+
+/**
  * Single place for the details you'll swap before launch.
  */
 export const site = {

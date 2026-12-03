@@ -1,5 +1,5 @@
 ---
-import { routes, site } from '../config';
+import { routes, site, workshopsVisible } from '../config';
 import { getContent } from '../lib/content';
 
 interface Props {
@@ -20,7 +20,7 @@ const year = site.year;
         <a href={routes.home[lang]}>{t.nav.home}</a>
         <a href={routes.privateDining[lang]}>{t.nav.private}</a>
         <a href={routes.popup[lang]}>{t.nav.popup}</a>
-        <a href={routes.workshops[lang]}>{t.nav.workshops}</a>
+        {workshopsVisible && <a href={routes.workshops[lang]}>{t.nav.workshops}</a>}
         <a href={routes.contact[lang]}>{t.nav.contact}</a>
         <a href={routes.gallery[lang]}>{t.nav.gallery}</a>
         <a href={routes.privacy[lang]}>{t.nav.privacy}</a>

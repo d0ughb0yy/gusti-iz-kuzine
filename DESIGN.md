@@ -304,6 +304,9 @@ The only curve is the circular icon inside the lightbox buttons.
   label. The private stone says "Do šest gostiju", the pop-up stone its next
   date (filled from `popupPage.dates[0]`), the workshop stone "U planu". There
   are no decorative numbers.
+- While workshops are hidden (`workshopsVisible` false), the wall holds two
+  stones: private dining keeps six columns and the pop-up stone takes the other
+  six (`.format-stones--two`). No empty column is left behind.
 
 ### Story
 

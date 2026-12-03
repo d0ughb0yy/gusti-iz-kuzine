@@ -1,7 +1,17 @@
 {
   "meta": {
     "title": "Gušti iz Kužine — private dining, pop-ups and workshops in Istria",
-    "description": "A gastro project in Istria: private dinners for up to six guests, pop-ups in Fažana and cooking workshops. The season decides the menu."
+    "description": "A gastro project in Istria: private dinners for up to six guests, pop-ups and cooking workshops. The season decides the menu."
+  },
+  "workshopsHidden": {
+    "metaTitle": "Gušti iz Kužine — private dining and pop-ups in Istria",
+    "metaDescription": "A gastro project in Istria: private dinners for up to six guests and pop-ups. The season decides the menu.",
+    "heroLead": "One idea, two ways to sit at the table. Private dinners and pop-ups.",
+    "formatsTitle": "One kitchen. Two formats.",
+    "formatsLead": "A private dinner in your home, or a pop-up.",
+    "contactLead": "A dinner or a pop-up, a special occasion, or a group larger than six: write to me here.",
+    "contactMetaDescription": "A question about a private dinner or a pop-up? Write to me; I reply within 24 hours.",
+    "footerAreaText": "Istria. Private dinners and pop-ups."
   },
   "nav": {
     "home": "Home",
@@ -57,7 +67,7 @@
       {
         "key": "private",
         "title": "Private dinner",
-        "text": "Up to six guests, in your home or villa. I shop that morning, cook and serve; the kitchen is left clean.",
+        "text": "In your home or villa. I shop that morning, cook and serve; the kitchen is left clean.",
         "cta": "See private dining",
         "meta": "Up to six guests"
       },
@@ -71,7 +81,7 @@
       {
         "key": "workshops",
         "title": "Workshops",
-        "text": "Small cooking workshops are being planned. Dates and prices are not set yet; register for the first news.",
+        "text": "Small cooking workshops in Istria. Dates and prices aren't set yet.",
         "cta": "See workshops",
         "meta": "In planning"
       }

@@ -10,7 +10,7 @@ Gušti iz Kužine is Tin Lučić's gastro project in Istria. It has three format
 
 - **Private dining.** The chef comes to you: to a home, a villa, or a terrace, cooks for up to six guests, and serves a dinner with the precision of a good restaurant and none of its formality. This is the main business.
 - **Pop-up.** A fixed, dated dinner with one menu and one table. The current pop-up is Saturday 5 December 2026 in Fažana, €85 per person including two signature cocktails. Seats are requested on WhatsApp with a prefilled message.
-- **Workshops.** Small cooking workshops are in planning. No dates, prices, formats or capacity are published; the page carries the planning status, a three-step outline of how it will work, and an interest prompt that leads to the contact page.
+- **Workshops.** Small cooking workshops are in planning. No dates, prices, formats or capacity are published; the page carries the planning status, a three-step outline of how it will work, and an interest prompt that leads to the contact page. While they are unplanned, the whole workshops surface is hidden from the public site (`workshopsVisible` in `src/config.ts`); the pages stay built and reachable by direct URL for preview.
 
 ## How the chef cooks
 

@@ -2,7 +2,7 @@ import hr from '../data/site/hr.json';
 import en from '../data/site/en.json';
 import images from '../data/images.json';
 import gallery from '../data/gallery.json';
-import { routes, site } from '../config';
+import { routes, site, workshopsVisible } from '../config';
 
 export type Lang = 'hr' | 'en';
 export type SiteContent = typeof hr;
@@ -57,7 +57,42 @@ function parseWidthParam(url: string): number {
 }
 
 export function getContent(lang: Lang): SiteContent {
-  return lang === 'hr' ? hr : en;
+  const content = lang === 'hr' ? hr : en;
+  if (workshopsVisible) return content;
+
+  // While workshops are hidden, swap the copy that would otherwise mention
+  // them and drop the matching contact topic. The workshop pages themselves
+  // keep their own copy and stay reachable by direct URL.
+  const hidden = content.workshopsHidden;
+  return {
+    ...content,
+    meta: {
+      ...content.meta,
+      title: hidden.metaTitle,
+      description: hidden.metaDescription,
+    },
+    hero: { ...content.hero, lead: hidden.heroLead },
+    formats: {
+      ...content.formats,
+      title: hidden.formatsTitle,
+      lead: hidden.formatsLead,
+    },
+    contact: {
+      ...content.contact,
+      lead: hidden.contactLead,
+      topics: {
+        ...content.contact.topics,
+        options: content.contact.topics.options.filter(
+          (option) => option !== content.nav.workshops,
+        ),
+      },
+    },
+    contactPage: {
+      ...content.contactPage,
+      metaDescription: hidden.contactMetaDescription,
+    },
+    footer: { ...content.footer, areaText: hidden.footerAreaText },
+  };
 }
 
 /**

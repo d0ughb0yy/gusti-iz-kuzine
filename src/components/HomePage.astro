@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import CtaBand from './CtaBand.astro';
-import { routes, site } from '../config';
+import { routes, site, workshopsVisible } from '../config';
 import { getContent, getGallery, getImage, type Lang } from '../lib/content';
 import { getNextDate } from '../lib/dates';
 
@@ -50,7 +50,12 @@ const formatRoutes: Record<string, string> = {
 };
 
 // A renamed format key must fail the build, not render an empty link.
-const formatItems = t.formats.items.map((item) => {
+// While workshops are hidden, their stone is left out; the JSON keeps it so
+// flipping the flag brings it back unchanged.
+const formatItems = (workshopsVisible
+  ? t.formats.items
+  : t.formats.items.filter((item) => item.key !== 'workshops')
+).map((item) => {
   const href = formatRoutes[item.key];
   if (!href) throw new Error(`Unknown format key: ${item.key}`);
   // The pop-up stone names its next date, so it reads the same source as the
@@ -179,7 +184,7 @@ const formatItems = t.formats.items.map((item) => {
       <p class="formats__lead">{t.formats.lead}</p>
     </header>
 
-    <div class="format-stones">
+    <div class:list={['format-stones', formatItems.length === 2 && 'format-stones--two']}>
       {
         formatItems.map((item) => (
           <a

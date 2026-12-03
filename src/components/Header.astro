@@ -1,5 +1,5 @@
 ---
-import { routes, site } from '../config';
+import { routes, site, workshopsVisible } from '../config';
 import { getContent, type CurrentPage } from '../lib/content';
 import Icon from './Icon.astro';
 
@@ -35,13 +35,15 @@ const t = getContent(lang);
         >
           {t.nav.popup}
         </a>
-        <a
-          class="header__link"
-          href={routes.workshops[lang]}
-          aria-current={current === 'workshops' ? 'page' : undefined}
-        >
-          {t.nav.workshops}
-        </a>
+        {workshopsVisible && (
+          <a
+            class="header__link"
+            href={routes.workshops[lang]}
+            aria-current={current === 'workshops' ? 'page' : undefined}
+          >
+            {t.nav.workshops}
+          </a>
+        )}
         <a
           class="header__link"
           href={routes.contact[lang]}

@@ -16,7 +16,7 @@ Private clients in Istria, Croatia: couples, families, and small groups of up to
 
 A second audience is the host or villa manager arranging the dinner on a guest's behalf.
 
-A third, smaller audience is local: people looking for a dated pop-up dinner or a cooking workshop. They are not booking a villa dinner, but they belong to the same project and should be able to see both without the private-chef funnel hiding them.
+A third, smaller audience is local: people looking for a dated pop-up dinner or a cooking workshop. They are not booking a villa dinner, but they belong to the same project and should be able to see both without the private-chef funnel hiding them. Workshop interest is hidden from the public site until the programme is planned (`workshopsVisible` in `src/config.ts`), so this audience is not yet served by the live site.
 
 ## Product Purpose
 
@@ -38,7 +38,7 @@ It is not a restaurant, not a catering company, and not a generic private-chef l
 - Background: fine-dining kitchens in Croatia and Ireland. No restaurant names are published.
 - Private dining bookings happen on the Take a Chef profile; those CTAs go there. No private dining prices are shown; Take a Chef issues the real quote.
 - The pop-up is a fixed, dated dinner: Saturday 5 December 2026, Fažana, €85 per person, including two signature cocktails. Seats are requested on WhatsApp with a prefilled message. If the number is cleared, the button says "Reserve by email" and opens a prefilled email.
-- Workshops are in planning. No dates, prices, formats, capacity, or schedule are published. The page carries a planning status, a three-step outline of how it will work, and an interest prompt that links to the contact page; it promises nothing more.
+- Workshops are in planning. No dates, prices, formats, capacity, or schedule are published. The page carries a planning status, a three-step outline of how it will work, and an interest prompt that links to the contact page; it promises nothing more. While `workshopsVisible` is false, the workshops stone, header and footer links and contact topic are hidden, and the pages carry `noindex` and stay out of the sitemap; the pages themselves remain built for preview.
 - The contact form is one page, `/kontakt/` and `/en/contact/`, delivered by Web3Forms to the chef's email; the site stores nothing. A required topic group labels each enquiry.
 - No guest reviews are published yet.
 

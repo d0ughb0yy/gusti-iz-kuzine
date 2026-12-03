@@ -1,7 +1,17 @@
 {
   "meta": {
     "title": "Gušti iz Kužine by Tin Lučić",
-    "description": "Gastro projekt unutar Istre. Privatne večere za do šest gostiju, pop-upovi u Fažani i kuharske radionice. Jelovnik određuje sezona."
+    "description": "Gastro projekt unutar Istre. Privatne večere za do šest gostiju, pop-upovi i kuharske radionice. Jelovnik određuje sezona."
+  },
+  "workshopsHidden": {
+    "metaTitle": "Gušti iz Kužine by Tin Lučić",
+    "metaDescription": "Gastro projekt unutar Istre. Privatne večere za do šest gostiju i pop-upovi. Jelovnik određuje sezona.",
+    "heroLead": "Jedna ideja, dva načina da sjednete za stol. Privatne večere i pop-upovi.",
+    "formatsTitle": "Jedna kuhinja. Dva formata.",
+    "formatsLead": "Privatna večera u vašem domu ili pop-up.",
+    "contactLead": "Večera ili pop-up, poseban povod ili grupa veća od šest: javite mi se ovdje.",
+    "contactMetaDescription": "Pitanje o privatnoj večeri ili pop-upu? Pišite mi; javim se unutar 24 sata.",
+    "footerAreaText": "Istra. Privatne večere i pop-upovi."
   },
   "nav": {
     "home": "Početna",
@@ -57,7 +67,7 @@
       {
         "key": "private",
         "title": "Privatna večera",
-        "text": "Do šest gostiju, u vašem domu ili vili. Kupujem tog jutra, kuham i poslužujem; kuhinja ostaje čista.",
+        "text": "U vašem domu ili vili. Kupujem tog jutra, kuham i poslužujem; kuhinja ostaje čista.",
         "cta": "Pogledajte privatnu večeru",
         "meta": "Do šest gostiju"
       },
@@ -71,7 +81,7 @@
       {
         "key": "workshops",
         "title": "Radionice",
-        "text": "Male kuharske radionice su u planu. Datumi i cijene još nisu određeni; javite se za prve vijesti.",
+        "text": "Male kuharske radionice u Istri. Datumi i cijene još nisu određeni.",
         "cta": "Pogledajte radionice",
         "meta": "U planu"
       }
