@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gušti iz Kužine by Tin Lučić",
-    "description": "Gastro projekt unutar Istre. Privatne večere za do šest gostiju, pop-up eventi i kuharske radionice. Jelovnik određuje sezona"
+    "description": "Gastro projekt unutar Istre. Privatne večere za do šest gostiju, pop-upovi u Fažani i kuharske radionice. Jelovnik određuje sezona."
   },
   "nav": {
     "home": "Početna",
@@ -81,7 +81,7 @@
     "title": "Zašto Kužina.",
     "paragraphs": [
       "Gušti iz Kužine znači užitke iz kuhinje. Kužina je istarski naziv za kuhinju; gušti su ono dobro što iz nje izlazi.",
-      "Tog jutra kupujem na pulskoj tržnici, kod ribara i na štandovima s povrćem. Meso dolazi iz središnje Hrvatske. Ono što nađem određuje jelovnik.",
+      "Tog jutra kupujem na pulskoj tržnici, kod ribara i na štandovima s povrćem. Meso dolazi iz središnje Hrvatske. Ono što je u sezoni određuje jelovnik.",
       "Godinama sam radio u fine dining restoranima u Hrvatskoj i Irskoj. Suvremena jela kuham s tim znanjem. Večera ostaje za vašim stolom."
     ],
     "link": "Kako sve funkcionira",
@@ -273,7 +273,7 @@
   },
   "statement": {
     "label": "Iz kuhinje",
-    "text": "Tržnica odlučuje što. Ja odlučujem kako.",
+    "text": "Sezona odlučuje što. Ja odlučujem kako.",
     "attribution": "Tin, kuhar"
   },
   "faq": {

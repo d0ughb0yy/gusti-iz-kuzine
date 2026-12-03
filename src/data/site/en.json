@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gušti iz Kužine — private dining, pop-ups and workshops in Istria",
-    "description": "A gastro project in Istria: private dinners for up to six guests, pop-ups in Fažana and cooking workshops. The market decides the menu."
+    "description": "A gastro project in Istria: private dinners for up to six guests, pop-ups in Fažana and cooking workshops. The season decides the menu."
   },
   "nav": {
     "home": "Home",
@@ -81,7 +81,7 @@
     "title": "Why Kužina.",
     "paragraphs": [
       "Gušti iz Kužine means pleasures from the kitchen. Kužina is the Istrian word for kitchen; gušti are the good things that come out of it.",
-      "I shop the Pula market that morning, at the fishmongers and the produce stalls. The meat comes from central Croatia. What I find decides the menu.",
+      "I shop the Pula market that morning, at the fishmongers and the produce stalls. The meat comes from central Croatia. What's in season decides the menu.",
       "I spent years in fine-dining kitchens in Croatia and Ireland. I cook contemporary dishes with that training. The evening stays at your table."
     ],
     "link": "How it works",
@@ -273,7 +273,7 @@
   },
   "statement": {
     "label": "From the kitchen",
-    "text": "The market decides what. I decide how.",
+    "text": "The season decides what. I decide how.",
     "attribution": "Tin, chef"
   },
   "faq": {
