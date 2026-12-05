@@ -10,13 +10,13 @@
     }
   },
   "gallery-restaurant": {
-    "src": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&h=1125&q=80",
-    "full": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&h=2000&q=85",
+    "src": "https://ik.imagekit.io/oxl5wrbzy/mushroom-closeup.jpg",
+    "full": "https://ik.imagekit.io/oxl5wrbzy/mushroom-closeup.jpg?tr=w-1600,h-2000,q-auto",
     "width": 900,
     "height": 1125,
     "alt": {
-      "hr": "Fino posluženo jelo na stolu uz čaše vina",
-      "en": "A finely plated dish on a table with wine glasses"
+      "hr": "Pržene gljive s krumpirom i čili papričicom",
+      "en": "Sauteed mushrooms with potatoes and chili"
     }
   },
   "gallery-dinner-party": {
@@ -30,13 +30,13 @@
     }
   },
   "gallery-salmon": {
-    "src": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1200&h=800&q=80",
-    "full": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1800&h=1200&q=85",
+    "src": "https://ik.imagekit.io/oxl5wrbzy/mushroom-risotto.jpg",
+    "full": "https://ik.imagekit.io/oxl5wrbzy/mushroom-risotto.jpg?tr=w-1800,h-1200,q-auto",
     "width": 1200,
     "height": 800,
     "alt": {
-      "hr": "File lososa s zelenim povrćem na tamnom tanjuru",
-      "en": "Salmon fillet with green vegetables on a dark plate"
+      "hr": "Rižot od šumskih gljiva s hrskavom pancetom i ukiseljenim lukom",
+      "en": "Wild mushroom risotto with crispy pancetta and pickled onion"
     }
   },
   "gallery-oysters": {
@@ -50,13 +50,13 @@
     }
   },
   "gallery-bread": {
-    "src": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&h=1125&q=80",
-    "full": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&h=2000&q=85",
+    "src": "https://ik.imagekit.io/oxl5wrbzy/fresh-bread.jpg",
+    "full": "https://ik.imagekit.io/oxl5wrbzy/fresh-bread.jpg?tr=w-1600,h-2000,q-auto",
     "width": 900,
     "height": 1125,
     "alt": {
-      "hr": "Dva kruha posuta brašnom na tamnoj podlozi",
-      "en": "Two loaves of bread dusted with flour on a dark surface"
+      "hr": "Svježe pečeni kruh",
+      "en": "Freshly baked bread"
     }
   },
   "gallery-olive-oil": {
@@ -150,13 +150,13 @@
     }
   },
   "gallery-salad": {
-    "src": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&h=900&q=80",
-    "full": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1600&h=1600&q=85",
+    "src": "https://ik.imagekit.io/oxl5wrbzy/pea-risotto.jpg",
+    "full": "https://ik.imagekit.io/oxl5wrbzy/pea-risotto.jpg?tr=w-1600,h-1600,q-auto",
     "width": 900,
     "height": 900,
     "alt": {
-      "hr": "Šarena zdjela sezonske salate",
-      "en": "A colourful bowl of seasonal salad"
+      "hr": "Zeleni rižot s graškom, pancetom i pistacijama",
+      "en": "Green pea risotto with pancetta and pistachio"
     }
   },
   "chef-portrait": {
