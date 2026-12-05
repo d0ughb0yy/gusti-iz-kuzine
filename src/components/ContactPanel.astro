@@ -11,8 +11,8 @@ interface Props {
 const { lang, page = false } = Astro.props;
 const t = getContent(lang);
 
-// Four pictures of the project's own world: the Pula market the chef shops at
-// each morning, the vineyards and the hill town of Motovun, and a set table.
+// Four photographs from the project's world: a market, the vineyards, a hill
+// town, and a set table.
 const sceneKeys = ['istria-market', 'istria-vineyard', 'istria-motovun', 'gallery-terrace'];
 const scenes = sceneKeys.map((key) => getImage(key));
 

@@ -99,16 +99,6 @@
       "en": "A board with prosciutto, figs, cheese, and grapes"
     }
   },
-  "gallery-table-wine": {
-    "src": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?auto=format&fit=crop&w=900&h=900&q=80",
-    "full": "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?auto=format&fit=crop&w=1600&h=1600&q=85",
-    "width": 900,
-    "height": 900,
-    "alt": {
-      "hr": "Ruke iznad zdjele salate s povrćem",
-      "en": "Hands over a bowl of vegetable salad"
-    }
-  },
   "gallery-terrace": {
     "src": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&h=800&q=80",
     "full": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&h=1200&q=85",
@@ -160,28 +150,28 @@
     }
   },
   "istria-market": {
-    "src": "/images/pula-market-hall-istria.jpg",
-    "full": "/images/pula-market-hall-istria.jpg",
+    "src": "https://images.unsplash.com/photo-1731601815528-e1ac3ef1b35e?auto=format&fit=crop&w=1280&h=958&q=80",
+    "full": "https://images.unsplash.com/photo-1731601815528-e1ac3ef1b35e?auto=format&fit=crop&w=1600&h=1198&q=85",
     "width": 1280,
     "height": 958,
     "alt": {
-      "hr": "Unutrašnjost pulske tržnice s oslikanim zidom",
-      "en": "Inside the Pula market hall with its painted mural"
+      "hr": "Tržnica s cvijećem",
+      "en": "A flower market stall"
     }
   },
   "istria-motovun": {
-    "src": "/images/motovun-istria.jpg",
-    "full": "/images/motovun-istria.jpg",
+    "src": "https://images.unsplash.com/photo-1785443511312-47e1fc2961da?auto=format&fit=crop&w=1600&h=1040&q=80",
+    "full": "https://images.unsplash.com/photo-1785443511312-47e1fc2961da?auto=format&fit=crop&w=1800&h=1170&q=85",
     "width": 1600,
     "height": 1040,
     "alt": {
-      "hr": "Motovun na brijegu iznad istarskih vinograda",
-      "en": "Motovun on a hill above Istrian vineyards"
+      "hr": "Grad na brijegu iznad vinograda",
+      "en": "A hilltop town above vineyards"
     }
   },
   "istria-vineyard": {
-    "src": "/images/vineyards-of-istria.jpg",
-    "full": "/images/vineyards-of-istria.jpg",
+    "src": "https://images.unsplash.com/photo-1673969446731-b0b588c0b129?auto=format&fit=crop&w=1280&h=633&q=80",
+    "full": "https://images.unsplash.com/photo-1673969446731-b0b588c0b129?auto=format&fit=crop&w=1600&h=792&q=85",
     "width": 1280,
     "height": 633,
     "alt": {

@@ -29,13 +29,6 @@
       }
     },
     {
-      "image": "gallery-olive-oil",
-      "caption": {
-        "hr": "Boca maslinovog ulja s maslinama",
-        "en": "A bottle of olive oil with olives"
-      }
-    },
-    {
       "image": "gallery-plating",
       "caption": {
         "hr": "Ruke kuhara kako režu svježe bilje",
@@ -64,13 +57,6 @@
       }
     },
     {
-      "image": "gallery-table-wine",
-      "caption": {
-        "hr": "Ruke iznad zdjele salate",
-        "en": "Hands over a bowl of salad"
-      }
-    },
-    {
       "image": "gallery-terrace",
       "caption": {
         "hr": "Postavljeni stolovi na terasi",
@@ -96,20 +82,6 @@
       "caption": {
         "hr": "Rižot s graškom",
         "en": "Pea risotto"
-      }
-    },
-    {
-      "image": "istria-market",
-      "caption": {
-        "hr": "Tržnica u Puli",
-        "en": "Pula market hall"
-      }
-    },
-    {
-      "image": "istria-vineyard",
-      "caption": {
-        "hr": "Vinogradi u Istri",
-        "en": "Vineyards in Istria"
       }
     }
   ]

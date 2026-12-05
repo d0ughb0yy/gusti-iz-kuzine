@@ -277,8 +277,8 @@
     "images": [
       "gallery-charcuterie",
       "gallery-dessert",
-      "gallery-olive-oil",
-      "istria-vineyard"
+      "gallery-plating",
+      "gallery-fire"
     ]
   },
   "statement": {
@@ -557,7 +557,7 @@
     "metaDescription": "How visitor data is handled on the Gušti iz Kužine website: what I collect, why, who receives it, and your rights.",
     "title": "Privacy policy",
     "lead": "This policy explains what personal data I collect through the Gušti iz Kužine website, why I use it, and what rights you have. It is written for visitors from the European Economic Area.",
-    "updated": "Last updated: 17 November 2026.",
+    "updated": "Last updated: 6 December 2026.",
     "sections": [
       {
         "id": "controller",
@@ -601,7 +601,7 @@
           "The form sends the data to Web3Forms (Web3Creative), which acts as a processor. Web3Forms receives the message, stores it on Amazon Web Services, and forwards it to my email address.",
           "Web3Forms screens submissions for spam and may send the sender's IP address and email address to external spam protection services in doing so. Email delivery runs through Amazon SES, and the message ends up in my Gmail inbox (Google).",
           "If you accept analytics, Google Ireland Limited and Google LLC process the analytics data as my processors. Google may process data in the United States. You can read Google's privacy policy using the link below.",
-          "Vercel, the host, records technical data about requests. The development photographs are served by Unsplash, whose server also sees the visitor's IP address.",
+          "Vercel, the host, records technical data about requests. The development photographs are served by Unsplash and ImageKit, whose servers also see the visitor's IP address.",
           "I do not sell the data or share it with third parties for marketing.",
           "If you reserve through WhatsApp, the message goes through WhatsApp (Meta Platforms Ireland Limited). WhatsApp is a separate controller and processes the data under its own privacy policy."
         ],
@@ -664,7 +664,7 @@
           "The site does not set cookies unless you accept analytics. The consent choice is stored in local storage, not a cookie, and is not used for tracking. Fonts are served from the site itself, so there are no requests to Google Fonts.",
           "If you accept, Google Analytics sets _ga and _ga_<property> cookies to distinguish visitors and sessions. Both expire after 90 days. No analytics cookies are set before you accept, and rejecting keeps the site cookie-free.",
           "You can change or withdraw your choice at any time through the Cookie settings link in the footer. You can also block or delete cookies in your browser.",
-          "When you submit the form, the data goes directly to Web3Forms. The development photographs load from Unsplash."
+          "When you submit the form, the data goes directly to Web3Forms. The development photographs load from Unsplash and ImageKit."
         ]
       },
       {

@@ -277,8 +277,8 @@
     "images": [
       "gallery-charcuterie",
       "gallery-dessert",
-      "gallery-olive-oil",
-      "istria-vineyard"
+      "gallery-plating",
+      "gallery-fire"
     ]
   },
   "statement": {
@@ -557,7 +557,7 @@
     "metaDescription": "Kako se obrađuju osobni podaci posjetitelja stranice Gušti iz Kužine: koje podatke prikupljam, zašto, kome se prosljeđuju i koja prava imate.",
     "title": "Politika privatnosti",
     "lead": "Ova politika objašnjava koje osobne podatke prikupljam preko stranice Gušti iz Kužine, zašto ih koristim i koja prava imate. Napisana je za posjetitelje iz Europskog gospodarskog prostora.",
-    "updated": "Posljednja izmjena: 17. studenoga 2026.",
+    "updated": "Posljednja izmjena: 6. prosinca 2026.",
     "sections": [
       {
         "id": "voditelj",
@@ -601,7 +601,7 @@
           "Obrazac šalje podatke usluzi Web3Forms (Web3Creative), koja djeluje kao izvršitelj obrade. Web3Forms prima poruku, pohranjuje je na Amazon Web Services i prosljeđuje je na moju adresu e-pošte.",
           "Web3Forms provodi provjeru protiv spama i pritom može poslati IP adresu i adresu e-pošte pošiljatelja vanjskim servisima za zaštitu od spama. Dostava e-pošte ide preko Amazon SES, a poruka završava u mojem pretincu na Gmailu (Google).",
           "Ako prihvatite analitiku, Google Ireland Limited i Google LLC obrađuju podatke analitike kao moji izvršitelji obrade. Google može obrađivati podatke u Sjedinjenim Američkim Državama. Politiku privatnosti Googlea možete pročitati na poveznici ispod.",
-          "Poslužitelj Vercel bilježi tehničke podatke o zahtjevima. Fotografije u razvoju poslužuje Unsplash, čiji poslužitelj također vidi IP adresu posjetitelja.",
+          "Poslužitelj Vercel bilježi tehničke podatke o zahtjevima. Fotografije u razvoju poslužuju Unsplash i ImageKit, čiji poslužitelji također vide IP adresu posjetitelja.",
           "Ne prodajem podatke i ne dijelim ih s trećim stranama u marketinške svrhe.",
           "Ako rezervirate preko WhatsAppa, poruka ide preko usluge WhatsApp (Meta Platforms Ireland Limited). WhatsApp je zaseban voditelj obrade i podatke obrađuje prema vlastitoj politici privatnosti."
         ],
@@ -664,7 +664,7 @@
           "Stranica ne postavlja kolačiće osim ako prihvatite analitiku. Odabir privole pohranjuje se u lokalnoj pohrani, nije kolačić i ne koristi se za praćenje. Fontovi se poslužuju s vlastitog poslužitelja, pa nema zahtjeva prema Google Fonts.",
           "Ako prihvatite, Google Analytics postavlja kolačiće _ga i _ga_<property> radi razlikovanja posjetitelja i sesija. Oba istječu nakon 90 dana. Prije prihvaćanja ne postavlja se nijedan kolačić za analitiku, a ako odbijete, stranica ostaje bez kolačića.",
           "Odabir možete promijeniti ili povući u svakom trenutku putem poveznice Postavke kolačića u podnožju stranice. Kolačiće možete blokirati ili obrisati i u pregledniku.",
-          "Kada pošaljete obrazac, podaci idu izravno usluzi Web3Forms. Fotografije u razvoju učitavaju se s Unsplasha."
+          "Kada pošaljete obrazac, podaci idu izravno usluzi Web3Forms. Fotografije u razvoju učitavaju se s Unsplasha i ImageKita."
         ]
       },
       {
