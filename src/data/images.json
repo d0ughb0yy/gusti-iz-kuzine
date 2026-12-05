@@ -49,16 +49,6 @@
       "en": "Freshly baked bread"
     }
   },
-  "gallery-olive-oil": {
-    "src": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&h=900&q=80",
-    "full": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1600&h=1600&q=85",
-    "width": 900,
-    "height": 900,
-    "alt": {
-      "hr": "Boca maslinovog ulja s maslinama",
-      "en": "A bottle of olive oil with olives"
-    }
-  },
   "gallery-plating": {
     "src": "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=900&h=1125&q=80",
     "full": "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1600&h=2000&q=85",

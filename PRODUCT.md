@@ -65,7 +65,7 @@ It is not a restaurant, not a catering company, and not a generic private-chef l
 ## Evidence on Hand
 
 - Real contact email and Take a Chef profile URL in `src/config.ts`.
-- Three local Istrian photographs in `public/images/`: Pula market hall, Motovun, Istrian vineyards.
+- Stock photographs of markets, hill towns and vineyards, served from Unsplash and declared in `src/data/images.json`.
 - A set of stock food and atmosphere photographs declared in `src/data/images.json`; these are development placeholders, not evidence of Tin's cooking.
 - No real portrait, action photography, or food photography yet. Tin has confirmed a shoot is coming.
 - No guest testimonials, press, awards, or workshop evidence. Do not fabricate any.

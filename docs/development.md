@@ -110,7 +110,7 @@ The pop-up is one page, not a list: `/popup/` and `/en/popup/`, both rendered by
 
 1. Upload the photo to the ImageKit dashboard (endpoint `https://ik.imagekit.io/oxl5wrbzy`). The file must be **≤25MP** — larger originals are rejected at delivery with `ELIMIT`.
 2. Copy its URL and drop the `?updatedAt=…` suffix so stored URLs stay clean (the srcset builder drops it anyway).
-3. In `src/data/images.json`: set `src` to the clean URL; set `full` to the same URL plus `?tr=w-<lightbox width>,h-<lightbox height>,q-auto` at the slot's aspect — these are the lightbox dimensions, larger than the display crop (the current entries use 1600×2000, 1800×1200 and 1600×1600); set `width`/`height` to the slot's display crop (keep an existing entry's values when swapping a photo in — the layout does not change); update `alt.hr` and `alt.en`.
+3. In `src/data/images.json`: set `src` to the clean URL; set `full` to the same URL plus `?tr=w-<lightbox width>,h-<lightbox height>,q-auto` at the slot's aspect — these are the lightbox dimensions, larger than the display crop (for example, a 900×1125 slot uses a 1600×2000 lightbox); set `width`/`height` to the slot's display crop (keep an existing entry's values when swapping a photo in — the layout does not change); update `alt.hr` and `alt.en`.
 4. If the image appears in the gallery grid, update its caption (hr + en) in `src/data/gallery.json` — grid items reference image keys, so the order never changes. To add a brand-new photo to the grid, append a `{ "image": "<key>", "caption": { "hr": "…", "en": "…" } }` object at the position you want; editing a caption alone only changes an existing item. Hero and OG-only images need no gallery edit.
 5. `npm test && npm run build`, then confirm the page in the browser.
 
