@@ -36,6 +36,9 @@ export const site = {
   year: 2026,
 };
 
+/** Public ImageKit URL endpoint. Safe to ship, like the Web3Forms key. */
+export const imagekitEndpoint = 'https://ik.imagekit.io/oxl5wrbzy';
+
 export const routes = {
   home: { hr: '/', en: '/en/' },
   privateDining: { hr: '/privatno/', en: '/en/private-dining/' },
