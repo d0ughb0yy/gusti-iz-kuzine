@@ -1,14 +1,4 @@
 {
-  "hero": {
-    "src": "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=1200&h=1500&q=80",
-    "full": "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=1600&h=2000&q=85",
-    "width": 1200,
-    "height": 1500,
-    "alt": {
-      "hr": "File lososa s povrćem i umakom na bijelom tanjuru",
-      "en": "Salmon fillet with vegetables and sauce on a white plate"
-    }
-  },
   "gallery-restaurant": {
     "src": "https://ik.imagekit.io/oxl5wrbzy/mushroom-closeup.jpg",
     "full": "https://ik.imagekit.io/oxl5wrbzy/mushroom-closeup.jpg?tr=w-1600,h-2000,q-auto",
