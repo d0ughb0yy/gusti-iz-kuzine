@@ -24,7 +24,7 @@ npm run preview   # preview the production build
 
 | File | What lives there |
 | --- | --- |
-| `src/config.ts` | Brand name, Take a Chef URL, contact email, WhatsApp number, site URL, service area, GA4 measurement ID |
+| `src/config.ts` | Brand name, Take a Chef URL, contact email, WhatsApp number, site URL, service area, GA4 measurement ID, ImageKit URL endpoint |
 | `src/data/site/hr.json` | All Croatian copy: home wall and formats, private dining, workshops, contact, process, included, menus, statement, FAQ, CTA, footer, gallery |
 | `src/data/site/en.json` | All English copy |
 | `src/data/images.json` | Every image URL, dimensions, and bilingual alt text |
@@ -106,16 +106,15 @@ The pop-up is one page, not a list: `/popup/` and `/en/popup/`, both rendered by
 - **Text** — `booking`, `evening`, and `reserve` hold the button labels, notes, WhatsApp message templates (`{date}` is replaced with the date labels), and the email subject used in the fallback.
 - **Reservations** — the number lives in `site.whatsapp.number` in `src/config.ts`, in international format with no `+`. The current number is set; if you clear it, every reservation link falls back to a prefilled email to `contactEmail`. `hasWhatsapp()` in `src/lib/content.ts` picks the link, the label, the note, the external-link cue, and the screen-reader “new window” text. Change the number and the copy follows.
 
-### Replacing an Unsplash image with a real photo
+### Adding or replacing a photo (ImageKit)
 
-1. Put the optimized photo in `public/images/`, e.g. `public/images/plated-fish.jpg`.
-2. In `src/data/images.json`, change that entry's `src` (and `full`, if it is a gallery image) to `/images/plated-fish.jpg`.
-3. Set `width` and `height` to the real pixel dimensions. These prevent layout shift; use the image's true aspect ratio.
-4. Update both `alt.hr` and `alt.en`.
+1. Upload the photo to the ImageKit dashboard (endpoint `https://ik.imagekit.io/oxl5wrbzy`). The file must be **≤25MP** — larger originals are rejected at delivery with `ELIMIT`.
+2. Copy its URL and drop the `?updatedAt=…` suffix so stored URLs stay clean (the srcset builder drops it anyway).
+3. In `src/data/images.json`: set `src` to the clean URL; set `full` to the same URL plus `?tr=w-<width>,h-<height>,q-auto` at the slot's aspect; set `width`/`height` to the slot's display crop (keep an existing entry's values when swapping a photo in — the layout does not change); update `alt.hr` and `alt.en`.
+4. If the image appears in the gallery grid, update its caption (hr + en) in `src/data/gallery.json` — grid items reference image keys, so the order never changes. Hero and OG-only images need no gallery edit.
+5. `npm test && npm run build`, then confirm the page in the browser.
 
-Gallery entries reference image keys, so you only edit `images.json` — not the gallery order.
-
-**Responsive images note:** remote (Unsplash) entries automatically get a `srcset` derived from their URL crop parameters (see `srcsetFor` in `src/lib/content.ts`); local single-resolution files intentionally do not. If you want local photos to stay responsive, either keep them remote until launch or commit a small width series (e.g. `-480`, `-800`, `-1200` variants) and extend `images.json` accordingly — the layout and markup do not change either way.
+**Responsive images note:** `srcset` is derived in `src/lib/responsive.ts` — ImageKit entries get `?tr=w-…,h-…,q-auto` candidates, Unsplash entries keep their crop-param candidates, local single-resolution files get none.
 
 ### Theme tokens
 
@@ -156,7 +155,7 @@ The site is a plain static build — no server runtime, functions, or server-sid
 
 After connecting a custom domain, update the URL in `astro.config.mjs` (`site:`) and `src/config.ts` (`url`), then redeploy.
 
-**Bandwidth note:** the prototype hotlinks Unsplash, so image traffic is served by Unsplash. When you switch to local photos, compress them first (roughly 1600px on the long edge, WebP or quality-80 JPEG) because the current setup does not run them through an image pipeline.
+**Bandwidth note:** new photos go through ImageKit, which resizes and converts them on the fly, so upload the original and let the CDN do the work. Only the three local Istrian JPGs in `public/images/` are served raw; compress those by hand (roughly 1600px on the long edge, WebP or quality-80 JPEG) if they change.
 
 ## Structure
 
@@ -165,7 +164,8 @@ src/
   components/        Header, Footer, HomePage, PrivateDiningPage, WorkshopsPage, PopupPage, GalleryPage, GalleryGrid, ContactPanel, LegalPage, ThankYouPage, NotFoundPage, CtaBand, Icon, Lightbox, ConsentBanner
   data/              Bilingual copy, image registry, gallery order
   layouts/           BaseLayout (head, fonts, SEO)
-  lib/content.ts     Typed access to copy and images (incl. srcset derivation, hasWhatsapp, reservationHref)
+  lib/content.ts     Typed access to copy and images (hasWhatsapp, reservationHref)
+  lib/responsive.ts  Responsive srcset derivation (ImageKit, Unsplash, local)
   pages/             HR and EN home, private dining, pop-up, workshops, contact, gallery, privacy policy and thank-you, plus 404
   styles/            Theme tokens (`theme.css`), the inherited stylesheet (`global.css`) and the dry-stone layer (`wall.css`)
 public/              Favicon, robots.txt, local images
