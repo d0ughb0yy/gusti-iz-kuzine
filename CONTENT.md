@@ -82,7 +82,7 @@ The current design has no reviews section, so there is nothing to replace or pub
 | # | Item | Where | Current placeholder | Status |
 | --- | --- | --- | --- | --- |
 | 6.1 | Replace all Unsplash photos with real work | `src/data/images.json` | Temporary hotlinked Unsplash images | **required** |
-| 6.2 | Add local files | `public/images/` | Already holds the three Istrian photos | **required** |
+| 6.2 | Local image files | `public/images/` | None — every photo is served from Unsplash or ImageKit | **done** |
 | 6.3 | Set real dimensions | `src/data/images.json` → `width`, `height` | Unsplash dimensions | **required** |
 | 6.4 | Rewrite alt text in both languages | `src/data/images.json` → `alt.hr`, `alt.en` | Descriptive, but describes stock photos | **required** |
 | 6.5 | Update gallery descriptions | `src/data/gallery.json` → `caption` | Generic dish descriptions, now used as the lightbox caption and the image button's accessible name (not printed on the page) | recommended |
@@ -92,7 +92,7 @@ The current design has no reviews section, so there is nothing to replace or pub
 | 6.9 | Action band | `images.json` → `chef-action` | Roast chicken on a platter; source crop 3:2, rendered full-bleed with `object-fit: cover`. Replace with hands, fire, plating, or the morning's catch; lead with fish and vegetables. | **required** |
 | 6.10 | Workshops hero | `images.json` → `gallery-plating` | Plating hands; 3:2 crop. No invented workshop scene: use real hands and work when the shoot happens. | **required** |
 
-How to swap an image (four steps) is in `docs/development.md` → "Replacing an Unsplash image with a real photo". Keep the aspect ratio close to the slot it fills: the home opening is 16:10, the private dining hero 4:5, the action band a 3:2 source crop for its full-bleed frame, the workshops hero 3:2, the story portrait 4:5, and gallery images vary.
+How to add or swap an image (five steps) is in `docs/development.md` → "Adding or replacing a photo (ImageKit)". Keep the aspect ratio close to the slot it fills: the home opening is 16:10, the private dining hero 4:5, the action band a 3:2 source crop for its full-bleed frame, the workshops hero 3:2, the story portrait 4:5, and gallery images vary.
 
 **Photo quality bar:** natural light, real tables, real hands, no heavy filters. The design leans on whitespace and typography; overly styled stock imagery undercuts it.
 
@@ -120,7 +120,7 @@ Vercel settings: framework Astro, build command `npm run build`, output director
 | 8.5 | Legal review of the privacy policy | `/politika-privatnosti/` and `/en/privacy-policy/` | **open**: Tin is arranging a review by a legal professional before launch |
 | 8.6 | GA4 property privacy settings | GA4 Admin → Data settings → Data retention (14 months); Data collection (Google Signals off); Account details (all data sharing off) | **required** — set once in the GA4 dashboard |
 
-The current build loads Google Analytics 4 only after the visitor opts in. Fonts are bundled from `@fontsource`, so the remaining third-party requests are the Unsplash images (until real photos replace them) and the GA4 tag after consent; the contact form contacts Web3Forms only when submitted.
+The current build loads Google Analytics 4 only after the visitor opts in. Fonts are bundled from `@fontsource`, so the remaining third-party requests are the Unsplash and ImageKit images (until real photos replace them) and the GA4 tag after consent; the contact form contacts Web3Forms only when submitted.
 
 ## 9. Contact form
 

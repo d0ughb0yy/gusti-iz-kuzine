@@ -110,11 +110,11 @@ The pop-up is one page, not a list: `/popup/` and `/en/popup/`, both rendered by
 
 1. Upload the photo to the ImageKit dashboard (endpoint `https://ik.imagekit.io/oxl5wrbzy`). The file must be **≤25MP** — larger originals are rejected at delivery with `ELIMIT`.
 2. Copy its URL and drop the `?updatedAt=…` suffix so stored URLs stay clean (the srcset builder drops it anyway).
-3. In `src/data/images.json`: set `src` to the clean URL; set `full` to the same URL plus `?tr=w-<width>,h-<height>,q-auto` at the slot's aspect; set `width`/`height` to the slot's display crop (keep an existing entry's values when swapping a photo in — the layout does not change); update `alt.hr` and `alt.en`.
-4. If the image appears in the gallery grid, update its caption (hr + en) in `src/data/gallery.json` — grid items reference image keys, so the order never changes. Hero and OG-only images need no gallery edit.
+3. In `src/data/images.json`: set `src` to the clean URL; set `full` to the same URL plus `?tr=w-<lightbox width>,h-<lightbox height>,q-auto` at the slot's aspect — these are the lightbox dimensions, larger than the display crop (the current entries use 1600×2000, 1800×1200 and 1600×1600); set `width`/`height` to the slot's display crop (keep an existing entry's values when swapping a photo in — the layout does not change); update `alt.hr` and `alt.en`.
+4. If the image appears in the gallery grid, update its caption (hr + en) in `src/data/gallery.json` — grid items reference image keys, so the order never changes. To add a brand-new photo to the grid, append a `{ "image": "<key>", "caption": { "hr": "…", "en": "…" } }` object at the position you want; editing a caption alone only changes an existing item. Hero and OG-only images need no gallery edit.
 5. `npm test && npm run build`, then confirm the page in the browser.
 
-**Responsive images note:** `srcset` is derived in `src/lib/responsive.ts` — ImageKit entries get `?tr=w-…,h-…,q-auto` candidates, Unsplash entries keep their crop-param candidates, local single-resolution files get none.
+**Responsive images note:** `srcset` is derived in `src/lib/responsive.ts` — ImageKit entries get `?tr=w-…,h-…,q-auto` candidates, Unsplash entries keep their crop-param candidates, local single-resolution files get none. Stock photos stay on Unsplash and the chef's own photos go through ImageKit; the site ships no local image files.
 
 ### Theme tokens
 
@@ -155,7 +155,7 @@ The site is a plain static build — no server runtime, functions, or server-sid
 
 After connecting a custom domain, update the URL in `astro.config.mjs` (`site:`) and `src/config.ts` (`url`), then redeploy.
 
-**Bandwidth note:** new photos go through ImageKit, which resizes and converts them on the fly, so upload the original and let the CDN do the work. Only the three local Istrian JPGs in `public/images/` are served raw; compress those by hand (roughly 1600px on the long edge, WebP or quality-80 JPEG) if they change.
+**Bandwidth note:** new photos go through ImageKit, which resizes and converts them on the fly, so upload the original and let the CDN do the work. Stock photos stay on Unsplash's CDN. The site now serves no local image files, so there is nothing in `public/images/` to compress by hand.
 
 ## Structure
 
@@ -165,10 +165,10 @@ src/
   data/              Bilingual copy, image registry, gallery order
   layouts/           BaseLayout (head, fonts, SEO)
   lib/content.ts     Typed access to copy and images (hasWhatsapp, reservationHref)
-  lib/responsive.ts  Responsive srcset derivation (ImageKit, Unsplash, local)
+  lib/responsive.ts  Responsive srcset derivation (ImageKit, Unsplash)
   pages/             HR and EN home, private dining, pop-up, workshops, contact, gallery, privacy policy and thank-you, plus 404
   styles/            Theme tokens (`theme.css`), the inherited stylesheet (`global.css`) and the dry-stone layer (`wall.css`)
-public/              Favicon, robots.txt, local images
+public/              Favicon and robots.txt
 docs/                Development guide
 DESIGN.md            Visual system of record (colors, type, components, rules)
 CONTENT.md           Launch checklist of every placeholder
