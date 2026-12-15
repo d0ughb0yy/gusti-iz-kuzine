@@ -1,5 +1,5 @@
 {
-  "gallery-restaurant": {
+  "gallery-mushroom-closeup": {
     "src": "https://ik.imagekit.io/oxl5wrbzy/mushroom-closeup.jpg",
     "full": "https://ik.imagekit.io/oxl5wrbzy/mushroom-closeup.jpg?tr=w-1600,h-2000,q-auto",
     "width": 900,
@@ -19,7 +19,7 @@
       "en": "A vegetable starter on a wooden board"
     }
   },
-  "gallery-salmon": {
+  "gallery-mushroom-risotto": {
     "src": "https://ik.imagekit.io/oxl5wrbzy/mushroom-risotto.jpg",
     "full": "https://ik.imagekit.io/oxl5wrbzy/mushroom-risotto.jpg?tr=w-1800,h-1200,q-auto",
     "width": 1200,
@@ -39,7 +39,7 @@
       "en": "Prawns on a plate with a slice of lemon"
     }
   },
-  "gallery-bread": {
+  "gallery-fresh-bread": {
     "src": "https://ik.imagekit.io/oxl5wrbzy/fresh-bread.jpg",
     "full": "https://ik.imagekit.io/oxl5wrbzy/fresh-bread.jpg?tr=w-1600,h-2000,q-auto",
     "width": 900,
@@ -109,17 +109,17 @@
       "en": "Bowls of prepared vegetables and ingredients"
     }
   },
-  "gallery-fire": {
-    "src": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&h=800&q=80",
-    "full": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1800&h=1200&q=85",
+  "gallery-squid-ragu-closeup": {
+    "src": "https://ik.imagekit.io/oxl5wrbzy/squid-ragu-closeup.jpg",
+    "full": "https://ik.imagekit.io/oxl5wrbzy/squid-ragu-closeup.jpg?tr=w-1800,h-1200,q-auto",
     "width": 1200,
     "height": 800,
     "alt": {
-      "hr": "Pečena piletina s povrćem na pladnju",
-      "en": "Roast chicken with vegetables on a platter"
+      "hr": "Lignje u ragu na polenti sa svježim peršinom",
+      "en": "Squid ragù over polenta with fresh parsley"
     }
   },
-  "gallery-salad": {
+  "gallery-pea-risotto": {
     "src": "https://ik.imagekit.io/oxl5wrbzy/pea-risotto.jpg",
     "full": "https://ik.imagekit.io/oxl5wrbzy/pea-risotto.jpg?tr=w-1600,h-1600,q-auto",
     "width": 900,

@@ -105,7 +105,7 @@ How to add or swap an image (five steps) is in `docs/development.md` → "Adding
 | 7.3 | Rebuild after changing the URL | `npm run build` | — | **required** |
 | 7.4 | Check canonical + hreflang after deploy | View source on the home, gallery and privacy pages in both languages | They derive from `site.url` | recommended |
 | 7.5 | Submit the sitemap or request indexing | Google Search Console | `@astrojs/sitemap` generates `/sitemap-index.xml`; thank-you pages and 404s are filtered out | optional |
-| 7.6 | Add an OG image if social previews matter | `src/layouts/BaseLayout.astro` → `ogImage` | Home, private dining and gallery pass their own image (`gallery-terrace`, `hero-plated`, `gallery-restaurant`); other pages use the default `istria-market` | optional |
+| 7.6 | Add an OG image if social previews matter | `src/layouts/BaseLayout.astro` → `ogImage` | Home, private dining and gallery pass their own image (`gallery-terrace`, `hero-plated`, `gallery-mushroom-closeup`); other pages use the default `istria-market` | optional |
 
 Vercel settings: framework Astro, build command `npm run build`, output directory `dist`, Node 24.x (from `package.json` `engines`). `vercel.json` supplies `trailingSlash` and the bilingual 404 routes; no functions or rewrites are required.
 

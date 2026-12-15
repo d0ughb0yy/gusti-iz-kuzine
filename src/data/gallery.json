@@ -1,7 +1,7 @@
 {
   "items": [
     {
-      "image": "gallery-restaurant",
+      "image": "gallery-mushroom-closeup",
       "caption": {
         "hr": "Pržene gljive",
         "en": "Sauteed mushroom"
@@ -15,7 +15,7 @@
       }
     },
     {
-      "image": "gallery-salmon",
+      "image": "gallery-mushroom-risotto",
       "caption": {
         "hr": "Rižot od šumskih gljiva",
         "en": "Wild mushroom risotto"
@@ -71,14 +71,14 @@
       }
     },
     {
-      "image": "gallery-fire",
+      "image": "gallery-squid-ragu-closeup",
       "caption": {
-        "hr": "Pečena piletina s povrćem na pladnju",
-        "en": "Roast chicken with vegetables on a platter"
+        "hr": "Lignje u ragu",
+        "en": "Squid ragù"
       }
     },
     {
-      "image": "gallery-salad",
+      "image": "gallery-pea-risotto",
       "caption": {
         "hr": "Rižot s graškom",
         "en": "Pea risotto"
