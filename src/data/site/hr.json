@@ -474,30 +474,30 @@
       "cardName": "Gušti iz Kužine",
       "amuse": {
         "label": "Amuse bouche",
-        "dish": "Kroket od istarskog kozjeg sira, med i ružmarin",
-        "description": "Topli zalogaj za početak."
+        "dish": "Tostirani kruh sa francuskom salatom i karameliziranom cherry rajčicom",
+        "description": "Domaći kruh i lokalno povrće."
       },
       "courses": [
         {
           "name": "Prvi slijed",
-          "dish": "Ceviche od jadranske ribe",
-          "description": "Limeta, mladi luk, maslinovo ulje."
+          "dish": "Njoki u umaku od graška i mascarponea sa hrskavom slaninom i dehidriranim crnim maslinama",
+          "description": "Ručno izrađeni njoki, grašak, mascarpone, slanina i masline."
         },
         {
           "name": "Glavni slijed",
-          "dish": "Ragu od jadranskih lignji, poriluk pečen na žaru, palenta",
-          "description": "Dinstane lignje, dimljeni poriluk, kremasta palenta."
+          "dish": "Flank steak sa 'boulangerie' krumpirom, demi glace umak od kave, ukiseljeni poriluk",
+          "description": "Hrvatska govedina uz zapečeni krumpir i bogati umak."
         },
         {
           "name": "Desert",
-          "dish": "Cheesecake, Petite Beurre crumble, listići bijele čokolade",
-          "description": "Kremasti kolač od sira, maslac i bijela čokolada."
+          "dish": "Pannacotta, gel od karameliziranih jabuka i cimeta, coulis od kiwija",
+          "description": "Lokalno uzgojeno voće uz lagani desert."
         }
       ],
       "petitFour": {
         "label": "Petit four",
-        "dish": "Bademov kolačić, kandirana smokva, teran",
-        "description": "Mali zalogaj uz kraj večere."
+        "dish": "Profiterole",
+        "description": "Punjene vanilla kremom ili čokoladom."
       },
       "note": "Jelovnik prilagođavam alergijama i posebnoj prehrani uz najavu."
     },

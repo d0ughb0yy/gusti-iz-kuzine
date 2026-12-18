@@ -474,30 +474,30 @@
       "cardName": "Gušti iz Kužine",
       "amuse": {
         "label": "Amuse bouche",
-        "dish": "Istrian goat's cheese croquette, honey and rosemary",
-        "description": "A warm bite to begin."
+        "dish": "Toasted bread with local-style Olivier salad and caramelised cherry tomatoes",
+        "description": "Homemade bread and organic vegetables."
       },
       "courses": [
         {
           "name": "First course",
-          "dish": "Adriatic fish ceviche",
-          "description": "Lime, spring onion, olive oil."
+          "dish": "Gnocchi in a sauce of peas and mascarpone, topped with crispy bacon and dehydrated black olives",
+          "description": "Peas, mascarpone, bacon, olives and gnocchi."
         },
         {
           "name": "Main course",
-          "dish": "Adriatic squid ragù, charred leek, polenta",
-          "description": "Braised squid, smoked leek, creamy polenta."
+          "dish": "Flank steak with 'boulangerie' potatoes, coffee demi glace and pickled leeks",
+          "description": "Croatian beef, roasted potatoes and a rich sauce."
         },
         {
           "name": "Dessert",
-          "dish": "Cheesecake, Petite Beurre crumble, white chocolate shards",
-          "description": "Creamy cheesecake, butter crumble, white chocolate."
+          "dish": "Pannacotta, caramelised apples and cinnamon gel, kiwi coulis",
+          "description": "Local organic fruit with a light dessert."
         }
       ],
       "petitFour": {
         "label": "Petit four",
-        "dish": "Almond biscuit, candied fig, Teran",
-        "description": "A small bite to close."
+        "dish": "Profiterole",
+        "description": "Filled with vanilla cream or chocolate."
       },
       "note": "I adapt the menu for allergies and dietary needs when you let me know in advance."
     },
