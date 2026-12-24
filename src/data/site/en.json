@@ -169,35 +169,34 @@
     "or": "or",
     "items": [
       {
-        "name": "Fresh and local",
-        "description": "A lighter menu from the Pula market, with fish and vegetables at its centre.",
+        "name": "Local must try",
+        "description": "A lighter menu from the Pula market, with the focus on the locality of ingredients.",
         "courses": [
           {
             "name": "Starter",
             "options": [
-              "Adriatic fish ceviche",
-              "Istrian goat cheese mousse, vegetables three ways"
+              "Istrian goat cheese mousse, vegetables three ways",
+              "Toasted bread with Olivier salad and salted sardines"
             ]
           },
           {
             "name": "First course",
             "options": [
-              "Creamy butternut squash soup",
-              "Wild mushroom risotto, crispy bacon"
+              "Burrata and baby spinach on a crostini, topped with fresh prosciutto",
+              "Gnocchi with a rocket leaves and red bell pepper sauce with crispy prosciutto"
             ]
           },
           {
             "name": "Main course",
             "options": [
-              "Adriatic squid ragu, charred leeks, polenta",
-              "Ravioli with beef ragu, marinated carrots"
+              "Pan seared fish of the day with celeriac puree, brocolli and rosemary beurre blanc",
+              "Pork loin with parsnip puree, braised red cabbage and a red wine sauce"
             ]
           },
           {
             "name": "Dessert",
             "options": [
-              "Cheesecake, chocolate crumble, white chocolate crisps",
-              "Chocolate ganache, chocolate chantilly, hazelnut crumble"
+              "Fritule filled with vanilla cream and a carob sauce"
             ]
           }
         ]
@@ -210,58 +209,58 @@
             "name": "Starter",
             "options": [
               "Istrian goat cheese mousse, vegetables three ways",
-              "Seasonal salad with Istrian pršut"
+              "Burrata and baby spinach on a crostini, topped with fresh prosciutto"
             ]
           },
           {
             "name": "First course",
             "options": [
-              "Wild mushroom risotto, crispy bacon",
-              "Ravioli with beef ragu, marinated carrots"
+              "Pea risotto with crispy bacon and black olives",
+              "Beef ragu with gnocchi and baby carrots"
             ]
           },
           {
             "name": "Main course",
             "options": [
-              "Chicken roulade, roasted potatoes, chimichurri",
-              "Ribeye steak, potato purée, roasted cauliflower, wild mushroom velouté"
+              "Pork loin with parsnip puree, braised red cabbage and a red wine sauce",
+              "Roasted chicken leg, 'boulangerie' potatoes, chimicurri"
             ]
           },
           {
             "name": "Dessert",
             "options": [
-              "Cheesecake, chocolate crumble, white chocolate crisps",
-              "Chocolate ganache, chocolate chantilly, hazelnut crumble"
+              "Fritule filled with vanilla cream and a carob sauce",
+              "Olive oil pannacotta with caramelised apples and kiwi coulis"
             ]
           }
         ]
       },
       {
         "name": "Fresh from the Adriatic",
-        "description": "The morning's catch from the Pula fishmongers.",
+        "description": "The morning's catch and must tries.",
         "courses": [
           {
             "name": "Starter",
             "options": [
-              "Adriatic fish ceviche"
+              "Toasted bread with Olivier salad and salted sardines"
             ]
           },
           {
             "name": "First course",
             "options": [
-              "Adriatic squid ragu, charred leeks, polenta"
+              "Braised Adriatic squid, polenta, pickled leeks and rice chips"
             ]
           },
           {
             "name": "Main course",
             "options": [
-              "Pan-seared Adriatic fish of the day, sauteed seasonal vegetables, celeriac purée, rosemary beurre blanc"
+              "Pan seared fish of the day with celeriac puree, brocolli and rosemary beurre blanc"
             ]
           },
           {
             "name": "Dessert",
             "options": [
-              "Cheesecake, chocolate crumble, white chocolate crisps"
+              "Olive oil pannacotta with caramelised apples and kiwi coulis"
             ]
           }
         ]

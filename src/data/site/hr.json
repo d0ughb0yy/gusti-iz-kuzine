@@ -169,35 +169,34 @@
     "or": "ili",
     "items": [
       {
-        "name": "Svježe i lokalno",
-        "description": "Lagani jelovnik s pulske tržnice, s ribom i povrćem u središtu.",
+        "name": "Lokalni specijaliteti",
+        "description": "Lagani jelovnik s pulske tržnice, s fokusom na lokalitet namirnica.",
         "courses": [
           {
             "name": "Predjelo",
             "options": [
-              "Ceviche od jadranske ribe",
-              "Mousse od istarskog kozjeg sira, povrće na tri načina"
+              "Mousse od istarskog kozjeg sira, povrće na tri načina",
+              "Tostirani kruh sa Olivier salatom i slanim srdelama"
             ]
           },
           {
             "name": "Prvo jelo",
             "options": [
-              "Kremasta juha od butternut tikve",
-              "Rižot od šumskih gljiva, hrskava panceta"
+              "Burrata i baby špinat na crostini kruhu sa domaćim pršutom",
+              "Njoki u umaku od rukole i crvene paprike sa hrskavim pršutom"
             ]
           },
           {
             "name": "Glavno jelo",
             "options": [
-              "Ragu od jadranskih lignji, poriluk pečen na žaru, palenta",
-              "Ravioli s raguom od govedine, marinirane mrkve"
+              "Pečena riba dana, pire od celera, brokula na maslacu, beurre blanc od ružmarina",
+              "Svinjski file sa pireom od pastrnjaka, crvenim kupusom i umakom od crnog vina"
             ]
           },
           {
             "name": "Desert",
             "options": [
-              "Cheesecake, Petite Beurre crumble, listići bijele čokolade",
-              "Čokoladni ganache, čokoladna chantilly krema, crumble od lješnjaka"
+              "Fritule punjene kremom od vanilije i preljev od rogača"
             ]
           }
         ]
@@ -210,58 +209,58 @@
             "name": "Predjelo",
             "options": [
               "Mousse od istarskog kozjeg sira, povrće na tri načina",
-              "Sezonska salata s istarskim pršutom"
+              "Burrata i baby špinat na crostini kruhu sa domaćim pršutom"
             ]
           },
           {
             "name": "Prvo jelo",
             "options": [
-              "Rižot od šumskih gljiva, hrskava panceta",
-              "Ravioli s raguom od govedine, marinirane mrkve"
+              "Rižot od graška, hrskava panceta i crne masline",
+              "Ragu od govedine, njoki, baby mrkve"
             ]
           },
           {
             "name": "Glavno jelo",
             "options": [
-              "Pileća rolada, pečeni krumpir, chimichurri",
-              "Ribeye odrezak, pire od krumpira, pečena cvjetača i velouté umak od šumskih gljiva"
+              "Svinjski file sa pireom od pastrnjaka, crvenim kupusom i umakom od crnog vina",
+              "Pečeni pileći batak, 'boulangerie' krumpir, chimicurri"
             ]
           },
           {
             "name": "Desert",
             "options": [
-              "Cheesecake, Petite Beurre crumble, listići bijele čokolade",
-              "Čokoladni ganache, čokoladna chantilly krema, crumble od lješnjaka"
+              "Fritule punjene kremom od vanilije i preljev od rogača",
+              "Pannacotta od maslinovog ulja, karamelizirane jabuke, coulis od kiwija"
             ]
           }
         ]
       },
       {
         "name": "Plodovi Jadrana",
-        "description": "Jutrošnji ulov s pulske tržnice.",
+        "description": "Ulov i specijaliteti iz Jadrana",
         "courses": [
           {
             "name": "Predjelo",
             "options": [
-              "Ceviche od jadranske ribe"
+              "Tostirani kruh sa Olivier salatom i slanim srdelama"
             ]
           },
           {
             "name": "Prvo jelo",
             "options": [
-              "Ragu od jadranskih lignji, poriluk pečen na žaru, palenta"
+              "Jadranska lignja sporo pečena, palenta, ukiseljeni poriluk i čips od riže"
             ]
           },
           {
             "name": "Glavno jelo",
             "options": [
-              "Riba dana iz Jadrana pečena na tavi, dinstano sezonsko povrće, pire od korijena celera, beurre blanc s ružmarinom"
+              "Pečena riba dana, pire od celera, brokula na maslacu, beurre blanc od ružmarina"
             ]
           },
           {
             "name": "Desert",
             "options": [
-              "Cheesecake, Petite Beurre crumble, listići bijele čokolade"
+              "Pannacotta od maslinovog ulja, karamelizirane jabuke, coulis od kiwija"
             ]
           }
         ]
@@ -445,7 +444,7 @@
         "iso": "2026-12-28T19:30:00+01:00"
       }
     ],
-    "place": "Fažana, Istra",
+    "place": "Pula, Istra",
     "placeNote": "Točnu adresu šaljem uz potvrdu.",
     "price": "85 €",
     "priceUnit": "po osobi",
