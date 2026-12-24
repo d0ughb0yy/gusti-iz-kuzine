@@ -3,8 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { workshopsVisible } from './src/config.ts';
 
 export default defineConfig({
-  // Update this to your custom domain before launch.
-  site: 'https://gusti-iz-kuzine.vercel.app',
+  site: 'https://www.gustiizkuzine.com',
   trailingSlash: 'always',
   integrations: [
     sitemap({

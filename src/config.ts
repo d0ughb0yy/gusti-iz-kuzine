@@ -31,7 +31,7 @@ export const site = {
   // Google Search Console HTML-tag verification. Static metadata, no consent needed.
   googleSiteVerification: 'rzp7VigcEEQOEoQY4U-i5hhfRUbUCcleP_-9cUDDX8Y',
   // Used for canonical URLs, sitemap and social cards. Update if the domain changes.
-  url: 'https://gusti-iz-kuzine.vercel.app',
+  url: 'https://www.gustiizkuzine.com',
   serviceArea: 'Istria, Croatia',
   year: 2026,
 };

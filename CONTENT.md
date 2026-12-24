@@ -100,7 +100,7 @@ How to add or swap an image (five steps) is in `docs/development.md` → "Adding
 
 | # | Item | Where | Current placeholder | Status |
 | --- | --- | --- | --- | --- |
-| 7.1 | Production URL | `astro.config.mjs` → `site`; `src/config.ts` → `url` | `https://gusti-iz-kuzine.vercel.app` | **required** |
+| 7.1 | Production URL | `astro.config.mjs` → `site`; `src/config.ts` → `url`; `public/robots.txt` | `https://www.gustiizkuzine.com` | **done** |
 | 7.2 | Connect the custom domain in Vercel | Vercel dashboard | — | **required** |
 | 7.3 | Rebuild after changing the URL | `npm run build` | — | **required** |
 | 7.4 | Check canonical + hreflang after deploy | View source on the home, gallery and privacy pages in both languages | They derive from `site.url` | recommended |

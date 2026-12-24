@@ -151,9 +151,9 @@ The site is a plain static build — no server runtime, functions, or server-sid
 4. Output directory: `dist`
 5. Node version: `engines` in `package.json` pins `24.x`, which matches Vercel's current default. If the project was created with a different Node version, set it under Settings → General → Node.js Version.
 6. Deploy. Every branch and pull request gets a preview deployment.
-7. The production URL is `https://gusti-iz-kuzine.vercel.app`, which is already the value in `astro.config.mjs` (`site:`) and `src/config.ts` (`url:`).
+7. The production URL is `https://www.gustiizkuzine.com`, which is already the value in `astro.config.mjs` (`site:`) and `src/config.ts` (`url:`).
 
-After connecting a custom domain, update the URL in `astro.config.mjs` (`site:`) and `src/config.ts` (`url`), then redeploy.
+After connecting a custom domain, update the URL in `astro.config.mjs` (`site:`) and `src/config.ts` (`url:`), update `public/robots.txt`, then redeploy. Set the `www` host as the primary domain in Vercel and redirect the apex domain to it.
 
 **Bandwidth note:** new photos go through ImageKit, which resizes and converts them on the fly, so upload the original and let the CDN do the work. Stock photos stay on Unsplash's CDN. The site now serves no local image files, so there is nothing in `public/images/` to compress by hand.
 
