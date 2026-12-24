@@ -7,6 +7,7 @@ import {
   reservationHref,
   type Lang,
 } from '../lib/content';
+import { formatFullDate } from '../lib/dates';
 
 interface Props {
   lang: Lang;
@@ -25,13 +26,12 @@ const whatsapp = hasWhatsapp();
 const linkTarget = whatsapp ? '_blank' : undefined;
 const linkRel = whatsapp ? 'noopener noreferrer' : undefined;
 
-const dateSummary = popup.dates
-  .map((date) => `${date.label}, ${date.time}`)
-  .join(' · ');
 // The labels carry their own full stop; the message adds its own.
-const dateMessage = popup.dates
-  .map((date) => date.label.replace(/\.$/, ''))
-  .join(', ');
+const dateLabels = popup.dates.map((date) => formatFullDate(date.iso, lang));
+const dateSummary = popup.dates
+  .map((date, index) => `${dateLabels[index]}, ${date.time}`)
+  .join(' · ');
+const dateMessage = dateLabels.map((label) => label.replace(/\.$/, '')).join(', ');
 
 const bookingMessage = (
   isSoldOut ? popup.booking.waitlistMessage : popup.booking.message
@@ -78,7 +78,7 @@ const reserveLead = isSoldOut
             {
               popup.dates.map((date) => (
                 <span class="popup-meta__line">
-                  <time datetime={date.iso}>{date.label}</time>
+                  <time datetime={date.iso}>{formatFullDate(date.iso, lang)}</time>
                   <span class="popup-meta__sub">{date.time}</span>
                 </span>
               ))

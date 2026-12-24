@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import CtaBand from './CtaBand.astro';
 import { routes, site, workshopsVisible } from '../config';
 import { getContent, getGallery, getImage, type Lang } from '../lib/content';
-import { getNextDate } from '../lib/dates';
+import { formatDayMonth, formatFullDate, formatWeekday, getNextDate } from '../lib/dates';
 
 interface Props {
   lang: Lang;
@@ -18,20 +18,11 @@ const allGallery = getGallery(lang);
 // Resolved at build time. After a dinner passes, the stone keeps the old date
 // until the next deploy; the build-time fallback then takes over.
 const nextPopup = getNextDate(t.popupPage.dates);
-const dateLocale = lang === 'hr' ? 'hr-HR' : 'en-GB';
-const popupShortDate = nextPopup
-  ? new Intl.DateTimeFormat(dateLocale, {
-      day: 'numeric',
-      month: 'long',
-      timeZone: 'Europe/Zagreb',
-    }).format(new Date(nextPopup.iso))
-  : null;
-const popupWeekday = nextPopup
-  ? new Intl.DateTimeFormat(dateLocale, {
-      weekday: 'long',
-      timeZone: 'Europe/Zagreb',
-    }).format(new Date(nextPopup.iso))
-  : null;
+// Every date string on the page formats from the same iso, so the hero stone,
+// the pop-up strip and the format stone cannot disagree on the weekday.
+const popupFullDate = nextPopup ? formatFullDate(nextPopup.iso, lang) : null;
+const popupShortDate = nextPopup ? formatDayMonth(nextPopup.iso, lang) : null;
+const popupWeekday = nextPopup ? formatWeekday(nextPopup.iso, lang) : null;
 const isPopupSoldOut = t.popupPage.status === 'soldOut';
 const nextTable = t.hero.nextTable;
 
@@ -64,8 +55,8 @@ const formatItems = (workshopsVisible
   // date is left, the sentence falls back to "in planning" instead of a past
   // date.
   const tbaLower = nextTable.tbaDate.charAt(0).toLowerCase() + nextTable.tbaDate.slice(1);
-  const nextDateText = nextPopup ? nextPopup.label.replace(/\.$/, '') : tbaLower;
-  const nextDateMeta = nextPopup ? nextPopup.label.replace(/\.$/, '') : nextTable.tbaDate;
+  const nextDateText = popupFullDate ? popupFullDate.replace(/\.$/, '') : tbaLower;
+  const nextDateMeta = popupFullDate ? popupFullDate.replace(/\.$/, '') : nextTable.tbaDate;
   return {
     ...item,
     href,
@@ -165,7 +156,7 @@ const formatItems = (workshopsVisible
             <Icon name="external" />
             <span class="sr-only">{t.newWindow}</span>
           </a>
-          <a class="link-arrow" href="#program">
+          <a class="link-arrow" href={routes.popup[lang]}>
             {t.hero.secondaryCta}
             <Icon name="arrow-right" />
           </a>
@@ -265,7 +256,7 @@ const formatItems = (workshopsVisible
           <div class="popup-strip__fact">
             <dt>{t.popupPage.metaLabels.date}</dt>
             <dd>
-              <time datetime={nextPopup.iso}>{nextPopup.label}</time>
+              <time datetime={nextPopup.iso}>{popupFullDate}</time>
               <span>{nextPopup.time}</span>
             </dd>
           </div>
@@ -330,7 +321,6 @@ const formatItems = (workshopsVisible
     </div>
 
     <div class="gallery-teaser__foot">
-      <p class="gallery-teaser__note">{t.galleryTeaser.note}</p>
       <a class="link-arrow" href={routes.gallery[lang]}>
         {t.galleryTeaser.cta}
         <Icon name="arrow-right" />

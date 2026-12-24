@@ -152,6 +152,11 @@ const analyticsEnabled =
       // On first load the bar is the second tab stop, so it must not steal focus.
       if (lastTrigger) {
         banner.focus({ preventScroll: true });
+        // The phone layout places the banner in the page flow at the top, so
+        // opening it from the footer must bring it into view.
+        if (getComputedStyle(banner).position !== 'fixed') {
+          banner.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
       }
     };
 

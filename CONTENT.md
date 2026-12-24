@@ -26,7 +26,7 @@ The chef's name is confirmed as Tin Lučić (see `PRODUCT.md` → Brand Commitme
 | 2.2 | Confirm the profile accepts bookings for up to 6 guests | Take a Chef dashboard | — | **required** |
 | 2.3 | Confirm service area matches the site | Take a Chef dashboard | Istria, Croatia | **required** |
 | 2.4 | WhatsApp number for pop-up reservations | `src/config.ts` → `site.whatsapp.number` | `385951985369` — supplied by Tin | **done** |
-| 2.5 | Confirm the pop-up date, place, and price | `src/data/site/hr.json` / `en.json` → `popupPage.dates`, `place`, `price` | Saturday, 5 December 2026, 19:30, Fažana, €85 per person | **required** |
+| 2.5 | Confirm the pop-up date, place, and price | `src/data/site/hr.json` / `en.json` → `popupPage.dates`, `place`, `price` | Monday, 28 December 2026, 19:30, Fažana, €85 per person | **required** |
 | 2.6 | Confirm the sample pop-up menu and cocktails | `popupPage.menu`, `popupPage.drinks` | Three courses plus amuse bouche and petit four, and two cocktails (“Maslina”, “Smokva”) | **required** |
 | 2.7 | Confirm the workshop page stays truthful | `hr.json` / `en.json` → `workshopsPage` | “In planning”; no dates, prices, formats or capacity; the interest block links to the contact page | **required** |
 

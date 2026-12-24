@@ -63,7 +63,7 @@ A `<noscript>` rule reveals every panel when JavaScript is unavailable.
 
 `src/components/HomePage.astro` renders the home wall from `hero` (project label, name, lead, booking note, day entries) and `formats` (`title`, `lead`, and three `items` with `key`, `title`, `text`, `cta`, `meta`). The three keys are `private`, `popup` and `workshops`; they map to `routes.privateDining`, `routes.popup` and `routes.workshops` in `src/config.ts`. Keep all three in the JSON; `workshopsVisible` in `src/config.ts` decides whether the workshops stone is rendered (see below).
 
-The pop-up stone's `text` may contain a `{date}` token; the page fills it from `popupPage.dates[0].label` so the stone and the pop-up page cannot disagree. Do not hardcode a date there.
+The pop-up stone's `text` may contain a `{date}` token; the page fills it from `popupPage.dates[].iso`, formatted in the page language, so the stone and the pop-up page cannot disagree. Do not hardcode a date there.
 
 The private dining stone is sun-filled by default (`format-stone--lead`). `wall.css` moves the sun to another stone on hover or keyboard focus with `:has`; when `:has` is unsupported the default state stands. Do not add a fourth format without also adding a route and a stone.
 
@@ -98,7 +98,7 @@ The page copy lives in `contact.title`, `contact.lead`, `contact.note` and `cont
 
 The pop-up is one page, not a list: `/popup/` and `/en/popup/`, both rendered by `src/components/PopupPage.astro`. Everything the chef changes lives in `popupPage` in `src/data/site/hr.json` and `src/data/site/en.json`. Keep the two objects structurally identical.
 
-- **Dates** — `popupPage.dates` is an array of `{ label, time, iso }`. The page prints the label and time; `iso` is kept for structured data. Add more entries only if the same pop-up runs on several dates; the page stays one page.
+- **Dates** — `popupPage.dates` is an array of `{ time, iso }`. Weekday and date are formatted from `iso` at build time in the page language by `src/lib/dates.ts`, so every printout (home hero stone, pop-up strip, format stone, pop-up page meta, menu card, reserve bar and WhatsApp message) follows a changed `iso` together. There is no hand-written date label; editing `iso` is the only date edit. Add more entries only if the same pop-up runs on several dates; the page stays one page.
 - **Place and price** — `place`, `placeNote`, `price`, `priceUnit`, `priceNote`. The exact address is intentionally not printed; the note says it arrives with the confirmation.
 - **Status** — `popupPage.status` is `"open"` or `"soldOut"`. `"soldOut"` swaps the reserve title, lead, every reservation button and note to the waiting-list copy.
 - **Menu** — `menu.amuse`, `menu.courses` (three entries), and `menu.petitFour`. The amuse and petit four render as smaller “bite” rows around the three courses, so the menu still reads as 3 + 2.

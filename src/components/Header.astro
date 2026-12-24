@@ -15,7 +15,12 @@ const t = getContent(lang);
 
 <header class:list={['site-header', overlay && 'site-header--overlay']}>
   <div class="wrap header__inner">
-    <a class="brand" href={routes.home[lang]} aria-label={site.name}>
+    <a
+      class="brand"
+      href={routes.home[lang]}
+      aria-label={site.name}
+      aria-current={current === 'home' ? 'page' : undefined}
+    >
       {site.name}
     </a>
 

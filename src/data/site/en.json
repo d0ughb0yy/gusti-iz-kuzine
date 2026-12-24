@@ -6,7 +6,7 @@
   "workshopsHidden": {
     "metaTitle": "Gušti iz Kužine — private dining and pop-ups in Istria",
     "metaDescription": "A gastro project in Istria: private dinners for up to six guests and pop-ups. The season decides the menu.",
-    "heroLead": "One idea, two ways to sit at the table. Private dinners and pop-ups.",
+    "heroLead": "One idea, two ways. A private dinner in your home or villa, plus pop-ups.",
     "formatsTitle": "One kitchen. Two formats.",
     "formatsLead": "A private dinner in your home, or a pop-up.",
     "contactLead": "A dinner or a pop-up, a special occasion, or a group larger than six: write to me here.",
@@ -44,10 +44,10 @@
       "Gušti",
       "iz Kužine"
     ],
-    "lead": "One idea, three ways to sit at the table. Private dinners, pop-ups and workshops.",
+    "lead": "One idea, three ways to sit at the table. A private dinner in your home or villa, pop-ups and workshops.",
     "primaryCta": "Book a private dinner",
-    "secondaryCta": "See the formats",
-    "bookingNote": "Dinners for up to six. Bookings go through Take a Chef.",
+    "secondaryCta": "See the pop-up",
+    "bookingNote": "Up to six guests. Bookings go through Take a Chef.",
     "image": "gallery-terrace",
     "nextTable": {
       "label": "Next table",
@@ -272,7 +272,6 @@
   "galleryTeaser": {
     "title": "Table, plate, place.",
     "lead": "Photographs of the table, the plates, and Istria.",
-    "note": "Photographs are placeholders for now.",
     "cta": "Full gallery",
     "images": [
       "gallery-charcuterie",
@@ -386,7 +385,7 @@
     "metaTitle": "Gallery: Gušti iz Kužine",
     "metaDescription": "Photographs of tables, plates, and Istria from private dinners.",
     "title": "At the table and in the kitchen.",
-    "lead": "Photographs of tables, plates and Istria. They are placeholders for now.",
+    "lead": "Photographs of tables, plates and Istria.",
     "countLabel": "photographs",
     "ctaTitle": "Would you like an evening like this?",
     "ctaLead": "Send an enquiry and tell me a few details about your evening.",
@@ -435,19 +434,18 @@
   },
   "popupPage": {
     "metaTitle": "Pop-up dinner: Gušti iz Kužine",
-    "metaDescription": "A pop-up dinner in Istria: one menu, three courses, two bites and two signature cocktails. Saturday, 5 December 2026, Istria.",
+    "metaDescription": "A pop-up dinner in Istria: one menu, three courses, two bites and two signature cocktails, {date}, Istria.",
     "title": "A pop-up dinner in Istria.",
     "lead": "I cook from what I find at the market that morning. Two signature cocktails come with dinner.",
     "stripCta": "See the menu",
     "status": "open",
     "dates": [
       {
-        "label": "Saturday, 5 December 2026",
         "time": "19:30",
-        "iso": "2026-12-05T19:30:00+01:00"
+        "iso": "2026-12-28T19:30:00+01:00"
       }
     ],
-    "place": "Istria",
+    "place": "Fažana, Istria",
     "placeNote": "I send the exact address with your confirmation.",
     "price": "€85",
     "priceUnit": "per person",
@@ -485,7 +483,7 @@
         },
         {
           "name": "Main course",
-          "dish": "Flank steak with 'boulangerie' potatoes, coffee demi glace and pickled leeks",
+          "dish": "Beef cheeks with 'boulangerie' potatoes, coffee demi glace and pickled leeks",
           "description": "Croatian beef, roasted potatoes and a rich sauce."
         },
         {
@@ -503,7 +501,7 @@
     },
     "drinks": {
       "title": "Two signature cocktails",
-      "lead": "Every pop-up has its own two cocktails, mixed for that dinner.",
+      "lead": "The choice of two cocktails is included in every dinner.",
       "items": [
         {
           "name": "Maslina",

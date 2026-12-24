@@ -2,16 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PopupPage from '../components/PopupPage.astro';
 import { getContent } from '../lib/content';
+import { formatFullDate, getNextDate } from '../lib/dates';
 
 const lang = 'hr' as const;
 const t = getContent(lang);
+const nextPopup = getNextDate(t.popupPage.dates) ?? t.popupPage.dates[0];
+const description = t.popupPage.metaDescription.replace(
+  '{date}',
+  formatFullDate(nextPopup.iso, lang),
+);
 ---
 
 <BaseLayout
   lang={lang}
   current="popup"
   title={t.popupPage.metaTitle}
-  description={t.popupPage.metaDescription}
+  description={description}
   ogImage="istria-vineyard"
 >
   <PopupPage lang={lang} />

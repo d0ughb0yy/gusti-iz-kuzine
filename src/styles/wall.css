@@ -771,6 +771,15 @@ h3 {
     grid-column: 1 / -1;
   }
 
+  /* The private-dinner action comes before the photograph on a tablet so
+     it stays in the first screen instead of falling below the fold. */
+  .wall__intro {
+    order: 3;
+  }
+
+  .wall__media {
+    order: 4;
+  }
 
   .popup-strip__grid {
     grid-template-columns: 1fr;
@@ -853,14 +862,19 @@ h3 {
 }
 
 @media (max-width: 560px) {
-  /* On a phone the booking action should come before the photograph, not
-     after it: the wall stacks in source order there. */
-  .wall__media {
-    order: 4;
+  /* On a phone the booking action comes immediately after the name, before
+     the yellow pop-up stone and the photograph. The wall stacks in source
+     order here, so order is how the primary action leads. */
+  .wall__intro {
+    order: 2;
   }
 
-  .wall__intro {
+  .wall__day {
     order: 3;
+  }
+
+  .wall__media {
+    order: 4;
   }
 }
 
